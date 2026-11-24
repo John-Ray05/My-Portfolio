@@ -11,6 +11,14 @@ export interface Project {
   highlight?: string;
   role?: string;
   category?: 'professional' | 'college';
+  thumbnailUrl?: string;
+  challengeSolved?: string;
+  caseStudy?: {
+    summary: string;
+    keyAchievements: string[];
+    technicalHighlights: string[];
+    roleBreakdown: string;
+  };
 }
 
 export interface SkillCategory {

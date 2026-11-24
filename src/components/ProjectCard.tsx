@@ -24,11 +24,24 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) 
               <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-indigo-400">
                 <FolderGit2 className="h-4 w-4" />
               </span>
-              {project.highlight && (
-                <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 text-xs font-semibold text-indigo-300">
-                  {project.highlight}
-                </span>
-              )}
+              <div className="flex flex-wrap items-center gap-1.5">
+                {project.highlight && (
+                  <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 text-xs font-semibold text-indigo-300">
+                    {project.highlight}
+                  </span>
+                )}
+                {project.category && (
+                  <span
+                    className={`rounded-md px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider ${
+                      project.category === 'professional'
+                        ? 'border border-cyan-500/30 bg-cyan-500/10 text-cyan-300'
+                        : 'border border-amber-500/30 bg-amber-500/10 text-amber-300'
+                    }`}
+                  >
+                    {project.category === 'professional' ? 'Industry / Job' : 'College / Capstone'}
+                  </span>
+                )}
+              </div>
             </div>
 
             <div className="flex items-center gap-1.5">
@@ -65,6 +78,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, className }) 
             <p className="mt-1 text-xs font-medium text-zinc-400">
               {project.tagline}
             </p>
+            {project.role && (
+              <div className="mt-1.5 flex items-center gap-1.5 text-[11px] font-mono text-zinc-400">
+                <span className="text-zinc-600">•</span>
+                <span>Role: <span className="text-indigo-300">{project.role}</span></span>
+              </div>
+            )}
           </div>
 
           {/* Project Description */}

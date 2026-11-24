@@ -9,6 +9,8 @@ export interface Project {
   githubUrl?: string;
   featured?: boolean;
   highlight?: string;
+  role?: string;
+  category?: 'professional' | 'college';
 }
 
 export interface SkillCategory {

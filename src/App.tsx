@@ -10,12 +10,19 @@ import { PhilosophyCard } from './components/PhilosophyCard';
 import { CommandPalette } from './components/CommandPalette';
 import { Footer } from './components/Footer';
 import { portfolioData } from './data/portfolioData';
+import { Briefcase, GraduationCap, LayoutGrid } from 'lucide-react';
 
 export function App() {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
+  const [activeFilter, setActiveFilter] = useState<'all' | 'professional' | 'college'>('all');
 
   const flagshipProject = portfolioData.projects.find((p) => p.featured) || portfolioData.projects[0];
-  const secondaryProjects = portfolioData.projects.filter((p) => p.id !== flagshipProject?.id);
+  const qstrikeBuilder = portfolioData.projects.find((p) => p.id === 'qstrike-builder');
+
+  const filteredProjects = portfolioData.projects.filter((p) => {
+    if (activeFilter === 'all') return true;
+    return p.category === activeFilter;
+  });
 
   return (
     <div className="relative min-h-screen bg-background text-zinc-100 selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -38,9 +45,9 @@ export function App() {
         />
 
         {/* Main Bento Grid Container */}
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
-          {/* Section Anchor: Overview & Hero */}
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-5">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-12 space-y-12">
+          {/* Top Bento Dashboard */}
+          <section className="grid grid-cols-1 gap-4 md:grid-cols-4 md:gap-5">
             {/* 1. Hero Identity Card (2x2 on Desktop) */}
             <HeroCard />
 
@@ -60,14 +67,12 @@ export function App() {
             {/* 4. Live Focus / Activity Card (1x1) */}
             <StatusCard />
 
-            {/* 5. Secondary Projects & Additional Tiles */}
-            {secondaryProjects[0] && (
-              <div id="projects" className="contents">
-                <ProjectCard
-                  project={secondaryProjects[0]}
-                  className="md:col-span-2"
-                />
-              </div>
+            {/* 5. Qstrike Monorepo (2x1) */}
+            {qstrikeBuilder && (
+              <ProjectCard
+                project={qstrikeBuilder}
+                className="md:col-span-2"
+              />
             )}
 
             {/* 6. Resume & CV Card (1x1) */}
@@ -75,18 +80,71 @@ export function App() {
 
             {/* 7. Quick Connect & Socials Card (1x1) */}
             <ContactCard />
+          </section>
 
-            {/* 8. Extra Project (if present) */}
-            {secondaryProjects[1] && (
-              <ProjectCard
-                project={secondaryProjects[1]}
-                className="md:col-span-4"
-              />
-            )}
+          {/* Section: Comprehensive Works (Professional & College) */}
+          <section id="projects" className="space-y-6 pt-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+              <div>
+                <h2 className="text-xl font-extrabold text-white sm:text-2xl">
+                  Projects & Technical Contributions
+                </h2>
+                <p className="mt-1 text-xs text-zinc-400">
+                  From enterprise multi-brand customizers and NPM libraries to lead capstone engineering.
+                </p>
+              </div>
 
-            {/* 9. Engineering Philosophy / "Hardest Bug Solved" (Full width 4-cols) */}
+              {/* Category Filter Tabs */}
+              <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-1 text-xs font-medium">
+                <button
+                  onClick={() => setActiveFilter('all')}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${activeFilter === 'all'
+                      ? 'bg-indigo-500/20 text-indigo-300 shadow-sm'
+                      : 'text-zinc-400 hover:text-white'
+                    }`}
+                >
+                  <LayoutGrid className="h-3.5 w-3.5" />
+                  All ({portfolioData.projects.length})
+                </button>
+                <button
+                  onClick={() => setActiveFilter('professional')}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${activeFilter === 'professional'
+                      ? 'bg-cyan-500/20 text-cyan-300 shadow-sm'
+                      : 'text-zinc-400 hover:text-white'
+                    }`}
+                >
+                  <Briefcase className="h-3.5 w-3.5" />
+                  Industry ({portfolioData.projects.filter((p) => p.category === 'professional').length})
+                </button>
+                <button
+                  onClick={() => setActiveFilter('college')}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${activeFilter === 'college'
+                      ? 'bg-amber-500/20 text-amber-300 shadow-sm'
+                      : 'text-zinc-400 hover:text-white'
+                    }`}
+                >
+                  <GraduationCap className="h-3.5 w-3.5" />
+                  College ({portfolioData.projects.filter((p) => p.category === 'college').length})
+                </button>
+              </div>
+            </div>
+
+            {/* Projects Grid */}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+              {filteredProjects.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  className="md:col-span-1"
+                />
+              ))}
+            </div>
+          </section>
+
+          {/* Engineering Case Study / Deep Dive */}
+          <section>
             <PhilosophyCard />
-          </div>
+          </section>
         </main>
 
         {/* Footer */}

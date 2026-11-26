@@ -87,6 +87,39 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
             </p>
           </div>
 
+          {/* Live Deployments across US Brands (if available) */}
+          {project.liveBrandLinks && project.liveBrandLinks.length > 0 && (
+            <div className="rounded-2xl border border-indigo-500/20 bg-indigo-500/5 p-4 sm:p-5">
+              <div className="flex items-center justify-between">
+                <h3 className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-indigo-400 font-semibold">
+                  <ExternalLink className="h-4 w-4" />
+                  Live US Brand Portals (Click to Test)
+                </h3>
+                <span className="text-[11px] font-mono text-indigo-300/80">9 Production Brands</span>
+              </div>
+              <p className="mt-1 text-xs text-zinc-400">
+                The uniform builder is live and actively used by coaches, teams, and sales reps across these US partner brands:
+              </p>
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+                {project.liveBrandLinks.map((brand) => (
+                  <a
+                    key={brand.code}
+                    href={brand.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="group/brand flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2 text-xs font-medium text-zinc-300 transition hover:border-indigo-500/40 hover:bg-indigo-500/10 hover:text-white"
+                  >
+                    <div className="truncate">
+                      <span className="font-semibold text-white">{brand.name}</span>
+                      <span className="ml-1 text-[10px] font-mono text-zinc-500">[{brand.code}]</span>
+                    </div>
+                    <ExternalLink className="h-3 w-3 text-zinc-500 transition group-hover/brand:text-indigo-400 group-hover/brand:translate-x-0.5 shrink-0 ml-1.5" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Measurable Achievements */}
           {caseStudy?.keyAchievements && caseStudy.keyAchievements.length > 0 && (
             <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4 sm:p-5">

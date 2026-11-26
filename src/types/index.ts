@@ -13,6 +13,7 @@ export interface Project {
   category?: 'professional' | 'college';
   thumbnailUrl?: string;
   challengeSolved?: string;
+  liveBrandLinks?: { name: string; url: string; code: string }[];
   caseStudy?: {
     summary: string;
     keyAchievements: string[];

@@ -75,6 +75,10 @@ export const HeroCard: React.FC = () => {
             <p className="text-sm font-medium text-indigo-400">
               {personal.title}
             </p>
+            <div className="mt-1 flex items-center gap-1.5 text-[11px] font-mono text-amber-300/90">
+              <Sparkles className="h-3 w-3 text-amber-400 shrink-0" />
+              <span>Hired full-time pre-graduation (July 2024)</span>
+            </div>
           </div>
         </div>
 

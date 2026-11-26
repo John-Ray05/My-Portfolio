@@ -11,7 +11,7 @@ export const portfolioData: PortfolioData = {
     name: "John R.",
     title: "Full-Stack Web Developer & Frontend Specialist",
     headline: "Building enterprise product customizers, component libraries, and scalable full-stack web applications.",
-    shortBio: "Frontend & Full-Stack Engineer with proven experience developing interactive 2D/3D customizers for 9 US sports apparel brands, architecting published NPM packages in Lerna monorepos, and leading full-stack e-governance systems from requirements to deployment.",
+    shortBio: "Full-Stack Web Developer with proven industry experience delivering 2D/3D customizers for 9 US sports apparel brands. Absorbed from intern to full-time engineer before college graduation, bringing a rare hybrid of technical engineering velocity, student leadership, and creative design direction.",
     location: "Philippines",
     timezone: "Asia/Manila",
     status: {
@@ -20,6 +20,16 @@ export const portfolioData: PortfolioData = {
     },
     avatarUrl: "",
     resumeUrl: "/resume.pdf",
+  },
+
+  milestone: {
+    badge: "Career Fast-Track",
+    headline: "Absorbed as Full-Time Software Developer Prior to College Graduation",
+    hiredDate: "July 1, 2024",
+    graduationDate: "July 20, 2024",
+    orgRole: "AIM (Association of ICT Majors)",
+    capstoneRole: "Capstone Leader & Lead Developer (BIMS-V2)",
+    takeaway: "Demonstrated early technical velocity by earning full-time absorption from an internship nearly a month before graduation while serving as Department Head of Creatives.",
   },
 
   nowPlayingOrDoing: {

@@ -53,6 +53,15 @@ export interface PortfolioData {
     avatarUrl?: string;
     resumeUrl: string;
   };
+  milestone: {
+    badge: string;
+    headline: string;
+    hiredDate: string;
+    graduationDate: string;
+    orgRole: string;
+    capstoneRole: string;
+    takeaway: string;
+  };
   nowPlayingOrDoing: {
     type: 'spotify' | 'coding' | 'learning';
     title: string;

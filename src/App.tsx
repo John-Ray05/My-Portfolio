@@ -7,6 +7,7 @@ import { StatusCard } from './components/StatusCard';
 import { ResumeCard } from './components/ResumeCard';
 import { ContactCard } from './components/ContactCard';
 import { PhilosophyCard } from './components/PhilosophyCard';
+import { MilestoneCard } from './components/MilestoneCard';
 import { CommandPalette } from './components/CommandPalette';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { Footer } from './components/Footer';
@@ -20,7 +21,6 @@ export function App() {
   const [activeFilter, setActiveFilter] = useState<'all' | 'professional' | 'college'>('all');
 
   const flagshipProject = portfolioData.projects.find((p) => p.featured) || portfolioData.projects[0];
-  const qstrikeBuilder = portfolioData.projects.find((p) => p.id === 'qstrike-builder');
 
   const filteredProjects = portfolioData.projects.filter((p) => {
     if (activeFilter === 'all') return true;
@@ -69,22 +69,16 @@ export function App() {
               />
             )}
 
-            {/* 3. Tech Stack Card (1x1) */}
+            {/* 3. Milestone & Career Acceleration Card (2x1) */}
+            <MilestoneCard />
+
+            {/* 4. Tech Stack Card (1x1) */}
             <div id="stack" className="contents">
               <TechStackCard />
             </div>
 
-            {/* 4. Live Focus / Activity Card (1x1) */}
+            {/* 5. Live Focus / Activity Card (1x1) */}
             <StatusCard />
-
-            {/* 5. Qstrike Monorepo (2x1) */}
-            {qstrikeBuilder && (
-              <ProjectCard
-                project={qstrikeBuilder}
-                className="md:col-span-2"
-                onOpenCaseStudy={setSelectedCaseStudy}
-              />
-            )}
 
             {/* 6. Resume & CV Card (1x1) */}
             <ResumeCard />

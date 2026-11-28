@@ -41,6 +41,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
             <a href="#projects" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
               Projects
             </a>
+            <a href="#education" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
+              Education
+            </a>
             <a href="#stack" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
               Stack
             </a>

@@ -22,6 +22,25 @@ export interface Project {
   };
 }
 
+export interface EducationItem {
+  institution: string;
+  degree: string;
+  graduatedYear: string;
+  period?: string;
+  logo: string;
+  location?: string;
+  badge?: string;
+  highlights?: string[];
+}
+
+export interface OrganizationItem {
+  name: string;
+  role: string;
+  period?: string;
+  logo: string;
+  highlights?: string[];
+}
+
 export interface SkillCategory {
   category: string;
   skills: {
@@ -70,6 +89,8 @@ export interface PortfolioData {
     link?: string;
   };
   projects: Project[];
+  education: EducationItem[];
+  organizations: OrganizationItem[];
   skills: SkillCategory[];
   socials: SocialLink[];
   hardestBug: {

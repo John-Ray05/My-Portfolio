@@ -26,7 +26,7 @@ export const portfolioData: PortfolioData = {
     badge: "Career Fast-Track",
     headline: "Absorbed as Full-Time Software Developer Prior to College Graduation",
     hiredDate: "July 1, 2024",
-    graduationDate: "July 20, 2024",
+    graduationDate: "July 20, 2024 (BSIS)",
     orgRole: "AIM (Association of ICT Majors)",
     capstoneRole: "Capstone Leader & Lead Developer (BIMS-V2)",
     takeaway: "Demonstrated early technical velocity by earning full-time absorption from an internship nearly a month before graduation while serving as Department Head of Creatives.",
@@ -215,6 +215,50 @@ export const portfolioData: PortfolioData = {
         ],
         roleBreakdown: "Frontend mobile developer responsible for React Native navigation, map integration, and profile screens.",
       },
+    },
+  ],
+
+  education: [
+    {
+      institution: "La Verdad Christian College, INC.",
+      degree: "Bachelor of Science in Information Systems (BSIS)",
+      graduatedYear: "2024",
+      period: "2020 – 2024",
+      location: "Apalit, Pampanga",
+      logo: "/education/lvcc.svg",
+      badge: "College • BSIS (2024)",
+      highlights: [
+        "Capstone Team Leader & Solo/Lead Full-Stack Developer for BIMS-V2 (E-Governance Portal)",
+        "Absorbed as Full-Time Software Developer (July 1, 2024) prior to college graduation (July 20, 2024)",
+        "Focused on enterprise information systems, web architectures, and database engineering",
+      ],
+    },
+    {
+      institution: "Asian Institute of Computer Studies (AICS)",
+      degree: "Senior High School – Information and Communications Technology (ICT)",
+      graduatedYear: "2019",
+      period: "2017 – 2019",
+      location: "Philippines",
+      logo: "/education/aics.svg",
+      badge: "Senior High • ICT (2019)",
+      highlights: [
+        "Technical-Vocational-Livelihood (TVL) track specializing in ICT and computer programming",
+        "Formed the early foundation for software logic, object-oriented concepts, and web fundamentals",
+      ],
+    },
+  ],
+
+  organizations: [
+    {
+      name: "Association of Computer Majors (AIM)",
+      role: "Department Head of Creatives",
+      period: "College Leadership Term",
+      logo: "/education/aim.svg",
+      highlights: [
+        "Led and managed the Creative Department, directing UI/UX visual design, branding, and event marketing assets",
+        "Spearheaded technical workshops and computer science department initiatives",
+        "Bridged creative visual design with technical engineering across student organization programs",
+      ],
     },
   ],
 

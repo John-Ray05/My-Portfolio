@@ -8,6 +8,7 @@ import { ResumeCard } from './components/ResumeCard';
 import { ContactCard } from './components/ContactCard';
 import { PhilosophyCard } from './components/PhilosophyCard';
 import { MilestoneCard } from './components/MilestoneCard';
+import { EducationSection } from './components/EducationSection';
 import { CommandPalette } from './components/CommandPalette';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { Footer } from './components/Footer';
@@ -181,6 +182,9 @@ export function App() {
               </div>
             </div>
           </section>
+
+          {/* Section: Education & Student Leadership */}
+          <EducationSection />
 
           {/* Engineering Case Study / Deep Dive */}
           <section>

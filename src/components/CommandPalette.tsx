@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { Search, FolderGit2, Mail, Download, Layers, ExternalLink, X } from 'lucide-react';
+import { Search, FolderGit2, Mail, Download, Layers, ExternalLink, X, GraduationCap } from 'lucide-react';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -34,6 +34,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       icon: <FolderGit2 className="h-4 w-4 text-indigo-400" />,
       perform: () => {
         window.location.hash = '#projects';
+        onClose();
+      },
+    },
+    {
+      id: 'education',
+      label: 'View Education & Academic Background',
+      icon: <GraduationCap className="h-4 w-4 text-amber-400" />,
+      perform: () => {
+        window.location.hash = '#education';
         onClose();
       },
     },

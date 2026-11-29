@@ -1,0 +1,212 @@
+import React from 'react';
+
+interface TechLogoProps {
+  name: string;
+  className?: string;
+}
+
+export const TechLogo: React.FC<TechLogoProps> = ({ name, className = 'h-4 w-4 shrink-0' }) => {
+  const lower = name.toLowerCase();
+
+  // Vue
+  if (lower.includes('vue')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Vue.js">
+        <path d="M2 3h3.5L12 15 18.5 3H22L12 21 2 3z" fill="#42b883" />
+        <path d="M6.5 3h3L12 7.5 14.5 3h3L12 12.5 6.5 3z" fill="#35495e" />
+      </svg>
+    );
+  }
+
+  // React / React Native
+  if (lower.includes('react')) {
+    return (
+      <svg viewBox="-11.5 -10.23174 23 20.46348" className={className} aria-label="React">
+        <circle cx="0" cy="0" r="2.05" fill="#61dafb" />
+        <g stroke="#61dafb" strokeWidth="1" fill="none">
+          <ellipse rx="11" ry="4.2" />
+          <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+          <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+        </g>
+      </svg>
+    );
+  }
+
+  // TypeScript
+  if (lower.includes('typescript')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="TypeScript">
+        <rect width="24" height="24" rx="4" fill="#3178c6" />
+        <text x="12" y="16.5" fontFamily="system-ui, sans-serif" fontWeight="bold" fontSize="12" fill="#fff" textAnchor="middle">
+          TS
+        </text>
+      </svg>
+    );
+  }
+
+  // JavaScript
+  if (lower.includes('javascript')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="JavaScript">
+        <rect width="24" height="24" rx="4" fill="#f7df1e" />
+        <text x="12" y="16.5" fontFamily="system-ui, sans-serif" fontWeight="bold" fontSize="12" fill="#000" textAnchor="middle">
+          JS
+        </text>
+      </svg>
+    );
+  }
+
+  // Tailwind CSS
+  if (lower.includes('tailwind')) {
+    return (
+      <svg viewBox="0 0 24 24" fill="#38bdf8" className={className} aria-label="Tailwind CSS">
+        <path d="M12.001 4.8c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624C13.666 10.618 15.027 12 18.001 12c3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C16.337 6.182 14.976 4.8 12.001 4.8zm-6 7.2c-3.2 0-5.2 1.6-6 4.8 1.2-1.6 2.6-2.2 4.2-1.8.913.228 1.565.89 2.288 1.624 1.177 1.194 2.538 2.576 5.512 2.576 3.2 0 5.2-1.6 6-4.8-1.2 1.6-2.6 2.2-4.2 1.8-.913-.228-1.565-.89-2.288-1.624C10.337 13.382 8.976 12 6.001 12z" />
+      </svg>
+    );
+  }
+
+  // Laravel
+  if (lower.includes('laravel')) {
+    return (
+      <svg viewBox="0 0 24 24" fill="#ff2d20" className={className} aria-label="Laravel">
+        <path d="M21.5 6.7l-9-5.2c-.3-.2-.7-.2-1 0l-9 5.2c-.3.2-.5.5-.5.8v10.4c0 .3.2.7.5.8l9 5.2c.3.2.7.2 1 0l9-5.2c.3-.2.5-.5.5-.8V7.5c0-.3-.2-.6-.5-.8zM12 3.1l7.3 4.2-3.1 1.8L8.9 4.9 12 3.1zm-8 4.2l7 4v7.7l-7-4V7.3zm9 11.7V11.3l2.8-1.6v3.2c0 .3.2.6.5.8l3.7 2.1v-6.6l1-0.6v8.4l-8 4.6z" />
+      </svg>
+    );
+  }
+
+  // PHP
+  if (lower.includes('php')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="PHP">
+        <ellipse cx="12" cy="12" rx="11" ry="7" fill="#777bb4" />
+        <text x="12" y="15" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize="9" fill="#fff" textAnchor="middle">
+          php
+        </text>
+      </svg>
+    );
+  }
+
+  // MySQL
+  if (lower.includes('mysql') || lower.includes('database')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="MySQL">
+        <rect width="24" height="24" rx="4" fill="#00758f" />
+        <text x="12" y="15.5" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize="8" fill="#f29111" textAnchor="middle">
+          SQL
+        </text>
+      </svg>
+    );
+  }
+
+  // Pinia
+  if (lower.includes('pinia')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Pinia">
+        <circle cx="12" cy="13" r="6" fill="#ffe066" />
+        <path d="M12 4c-1 2-2 3-2 4h4c0-1-1-2-2-4z" fill="#42b883" />
+        <circle cx="10" cy="12" r="1" fill="#333" />
+        <circle cx="14" cy="12" r="1" fill="#333" />
+        <path d="M10 15c1 1 3 1 4 0" stroke="#333" strokeWidth="1" fill="none" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  // Inertia.js
+  if (lower.includes('inertia')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Inertia.js">
+        <rect width="24" height="24" rx="4" fill="#9553e9" />
+        <path d="M6 8l4 4-4 4h4l4-4-4-4H6zm6 0l4 4-4 4h4l4-4-4-4h-4z" fill="#ffffff" />
+      </svg>
+    );
+  }
+
+  // AWS / S3
+  if (lower.includes('aws') || lower.includes('s3')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="AWS">
+        <rect width="24" height="24" rx="4" fill="#232f3e" />
+        <text x="12" y="13.5" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize="7.5" fill="#ff9900" textAnchor="middle">
+          AWS
+        </text>
+        <path d="M6 16.5c3.5 2 8.5 2 12 0" stroke="#ff9900" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  // Vite
+  if (lower.includes('vite')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Vite">
+        <path d="M21.5 3.5l-9.2 17c-.3.5-1 .5-1.3 0L1.8 3.5c-.3-.5.1-1.1.7-1l9.3 2 9-2c.6-.1 1 .5.7 1z" fill="url(#viteGradTech)" />
+        <path d="M12.8 3.2L5.5 17.5l5.5-2.5-2.2 4.5 7.8-12-5.5 2.5 1.7-6.8z" fill="#ffc700" />
+        <defs>
+          <linearGradient id="viteGradTech" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#41d1ff" />
+            <stop offset="100%" stopColor="#bd34fe" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+
+  // Git / GitHub / GitLab
+  if (lower.includes('git')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Git">
+        <path d="M21.6 10.9L13.1 2.4c-.6-.6-1.5-.6-2.1 0L9 4.4l2.6 2.6c.6-.2 1.3 0 1.8.5.5.5.7 1.2.5 1.8l2.6 2.6c.6-.2 1.3 0 1.8.5.8.8.8 2.1 0 2.9-.8.8-2.1.8-2.9 0-.6-.6-.7-1.4-.4-2.1l-2.4-2.4v5.3c.2.2.4.5.4.8 0 1.1-.9 2-2 2s-2-.9-2-2c0-.8.5-1.5 1.2-1.8v-5.6c-.7-.3-1.2-1-1.2-1.8 0-.6.3-1.2.7-1.6L2.4 10.9c-.6.6-.6 1.5 0 2.1l8.5 8.5c.6.6 1.5.6 2.1 0l8.6-8.6c.6-.5.6-1.4 0-2z" fill="#f05032" />
+      </svg>
+    );
+  }
+
+  // NPM / Package
+  if (lower.includes('npm')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="NPM">
+        <rect width="24" height="24" rx="4" fill="#cb3837" />
+        <path d="M5 6h14v12h-7v-9h-3v9H5V6z" fill="#ffffff" />
+      </svg>
+    );
+  }
+
+  // Lerna
+  if (lower.includes('lerna')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Lerna">
+        <rect width="24" height="24" rx="4" fill="#9333ea" />
+        <circle cx="12" cy="12" r="5" fill="#facc15" />
+        <circle cx="8" cy="8" r="2.5" fill="#38bdf8" />
+        <circle cx="16" cy="16" r="2.5" fill="#ef4444" />
+      </svg>
+    );
+  }
+
+  // SASS / SCSS
+  if (lower.includes('sass') || lower.includes('scss')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="SASS">
+        <rect width="24" height="24" rx="4" fill="#cc6699" />
+        <text x="12" y="16" fontFamily="system-ui, sans-serif" fontWeight="900" fontSize="8" fill="#ffffff" textAnchor="middle">
+          SASS
+        </text>
+      </svg>
+    );
+  }
+
+  // HTML5 / Canvas
+  if (lower.includes('html') || lower.includes('canvas')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="HTML5 / Canvas">
+        <path d="M3 2l1.6 18.2L12 23l7.4-2.8L21 2H3zm14.5 5.5h-9l.2 2.5h8.6l-.6 6.8-4.7 1.4-4.7-1.4-.3-3.4h2.5l.2 1.7 2.3.6 2.3-.6.3-3.1H7.8L7 4.5h11l-.5 3z" fill="#e34f26" />
+      </svg>
+    );
+  }
+
+  // Default fallback
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <polyline points="16 18 22 12 16 6" />
+      <polyline points="8 6 2 12 8 18" />
+    </svg>
+  );
+};

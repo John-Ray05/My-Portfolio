@@ -1,23 +1,12 @@
 import React, { useState } from 'react';
 import { BentoCard } from './BentoCard';
 import { portfolioData } from '../data/portfolioData';
-import { Layers, Terminal, Database, Wrench } from 'lucide-react';
+import { Terminal } from 'lucide-react';
+import { TechLogo } from './TechLogo';
 
 export const TechStackCard: React.FC = () => {
   const { skills } = portfolioData;
   const [activeCategory, setActiveCategory] = useState<string>(skills[0]?.category || 'Frontend');
-
-  const getCategoryIcon = (category: string) => {
-    switch (category.toLowerCase()) {
-      case 'frontend':
-        return <Layers className="h-3.5 w-3.5" />;
-      case 'backend & db':
-      case 'backend':
-        return <Database className="h-3.5 w-3.5" />;
-      default:
-        return <Wrench className="h-3.5 w-3.5" />;
-    }
-  };
 
   const currentCategory = skills.find((s) => s.category === activeCategory) || skills[0];
 
@@ -51,16 +40,14 @@ export const TechStackCard: React.FC = () => {
           ))}
         </div>
 
-        {/* Skill Badges */}
+        {/* Skill Badges with Official Logos */}
         <div className="mt-4 flex flex-wrap gap-2">
           {currentCategory?.skills.map((skill) => (
             <div
               key={skill.name}
-              className="group/skill flex items-center gap-1.5 rounded-lg border border-white/5 bg-white/[0.03] px-2.5 py-1.5 text-xs font-mono text-zinc-300 transition hover:border-indigo-500/30 hover:bg-indigo-500/5 hover:text-white"
+              className="group/skill flex items-center gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-2.5 py-1.5 text-xs font-mono text-zinc-300 transition hover:border-indigo-500/30 hover:bg-indigo-500/5 hover:text-white"
             >
-              <span className="text-zinc-500 group-hover/skill:text-indigo-400">
-                {getCategoryIcon(currentCategory.category)}
-              </span>
+              <TechLogo name={skill.name} className="h-4 w-4 shrink-0 transition group-hover/skill:scale-110" />
               <span>{skill.name}</span>
             </div>
           ))}

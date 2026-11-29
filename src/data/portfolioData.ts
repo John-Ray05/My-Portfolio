@@ -225,7 +225,7 @@ export const portfolioData: PortfolioData = {
       graduatedYear: "2024",
       period: "2020 – 2024",
       location: "Apalit, Pampanga",
-      logo: "/education/lvcc.svg",
+      logo: "/education/lvcc.jpg",
       badge: "College • BSIS (2024)",
       highlights: [
         "Capstone Team Leader & Solo/Lead Full-Stack Developer for BIMS-V2 (E-Governance Portal)",
@@ -239,7 +239,7 @@ export const portfolioData: PortfolioData = {
       graduatedYear: "2019",
       period: "2017 – 2019",
       location: "Philippines",
-      logo: "/education/aics.svg",
+      logo: "/education/aics.jpg",
       badge: "Senior High • ICT (2019)",
       highlights: [
         "Technical-Vocational-Livelihood (TVL) track specializing in ICT and computer programming",
@@ -253,7 +253,7 @@ export const portfolioData: PortfolioData = {
       name: "Association of Computer Majors (AIM)",
       role: "Department Head of Creatives",
       period: "College Leadership Term",
-      logo: "/education/aim.svg",
+      logo: "/education/aim.jpg",
       highlights: [
         "Led and managed the Creative Department, directing UI/UX visual design, branding, and event marketing assets",
         "Spearheaded technical workshops and computer science department initiatives",

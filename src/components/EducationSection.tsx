@@ -34,11 +34,11 @@ export const EducationSection: React.FC = () => {
           >
             <div>
               <div className="flex items-start justify-between gap-3">
-                <div className="h-14 w-14 overflow-hidden rounded-2xl border border-white/10 bg-surface-100 p-1 shrink-0 shadow-md">
+                <div className="h-16 w-16 overflow-hidden rounded-full border border-white/20 bg-white p-0.5 shrink-0 shadow-lg">
                   <img
                     src={education[0].logo}
                     alt={education[0].institution}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full rounded-full object-contain"
                   />
                 </div>
                 <span className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-300">
@@ -95,11 +95,11 @@ export const EducationSection: React.FC = () => {
           >
             <div>
               <div className="flex items-start justify-between gap-3">
-                <div className="h-14 w-14 overflow-hidden rounded-2xl border border-white/10 bg-surface-100 p-1 shrink-0 shadow-md">
+                <div className="h-16 w-16 overflow-hidden rounded-full border border-white/20 bg-white p-0.5 shrink-0 shadow-lg">
                   <img
                     src={education[1].logo}
                     alt={education[1].institution}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full rounded-full object-contain"
                   />
                 </div>
                 <span className="rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-sky-300">
@@ -156,11 +156,11 @@ export const EducationSection: React.FC = () => {
           >
             <div>
               <div className="flex items-start justify-between gap-3">
-                <div className="h-14 w-14 overflow-hidden rounded-2xl border border-white/10 bg-surface-100 p-1 shrink-0 shadow-md">
+                <div className="h-16 w-16 overflow-hidden rounded-full border border-white/20 bg-white p-0.5 shrink-0 shadow-lg">
                   <img
                     src={organizations[0].logo}
                     alt={organizations[0].name}
-                    className="h-full w-full object-contain"
+                    className="h-full w-full rounded-full object-contain"
                   />
                 </div>
                 <span className="rounded-md border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider text-violet-300">

@@ -8,6 +8,84 @@ interface TechLogoProps {
 export const TechLogo: React.FC<TechLogoProps> = ({ name, className = 'h-4 w-4 shrink-0' }) => {
   const lower = name.toLowerCase();
 
+  // Docker Desktop
+  if (lower.includes('docker')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Docker Desktop">
+        <rect width="24" height="24" rx="5" fill="#0db7ed" />
+        <path d="M3.5 14c.5-2.2 2.6-3.2 4.8-3.2 1.3 0 2.6.4 3.5 1.3.9-.9 2.2-1.3 3.5-1.3 2.2 0 4.3 1 4.8 3.2-1.3 3.5-4.8 5.2-8.3 5.2S4.8 17.5 3.5 14z" fill="#ffffff" />
+        <rect x="5.5" y="9" width="1.8" height="1.8" fill="#ffffff" />
+        <rect x="8.2" y="9" width="1.8" height="1.8" fill="#ffffff" />
+        <rect x="10.9" y="9" width="1.8" height="1.8" fill="#ffffff" />
+        <rect x="8.2" y="6.6" width="1.8" height="1.8" fill="#ffffff" />
+        <rect x="10.9" y="6.6" width="1.8" height="1.8" fill="#ffffff" />
+        <rect x="13.6" y="9" width="1.8" height="1.8" fill="#ffffff" />
+      </svg>
+    );
+  }
+
+  // Postman
+  if (lower.includes('postman')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Postman">
+        <circle cx="12" cy="12" r="11" fill="#ff6c37" />
+        <path d="M12 4a8 8 0 0 1 8 8c0 4.4-3.6 8-8 8s-8-3.6-8-8a8 8 0 0 1 8-8zm-1 5l-3 4 3 1v3l5-4-5-4z" fill="#ffffff" />
+      </svg>
+    );
+  }
+
+  // phpMyAdmin
+  if (lower.includes('phpmyadmin')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="phpMyAdmin">
+        <rect width="24" height="24" rx="5" fill="#f39c12" />
+        <path d="M5 18L10 6l4 7 4-7v12" stroke="#ffffff" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  }
+
+  // Mailtrap
+  if (lower.includes('mailtrap')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Mailtrap">
+        <rect width="24" height="24" rx="5" fill="#1a202c" />
+        <path d="M4.5 8l7.5 5 7.5-5v8.5H4.5V8z" fill="#22c55e" />
+        <path d="M4.5 8l7.5 5 7.5-5H4.5z" fill="#16a34a" />
+      </svg>
+    );
+  }
+
+  // Gmail
+  if (lower.includes('gmail')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Gmail">
+        <rect width="24" height="24" rx="5" fill="#ffffff" />
+        <path d="M4 6.5v11h3V10l5 3.5 5-3.5v7.5h3v-11l-8 5.5L4 6.5z" fill="#ea4335" />
+      </svg>
+    );
+  }
+
+  // Jira
+  if (lower.includes('jira')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Jira">
+        <rect width="24" height="24" rx="5" fill="#0052cc" />
+        <path d="M12 4l5 5-5 5-5-5 5-5zm0 6l3 3-3 3-3-3 3-3z" fill="#ffffff" />
+      </svg>
+    );
+  }
+
+  // Trello
+  if (lower.includes('trello')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Trello">
+        <rect width="24" height="24" rx="5" fill="#0079bf" />
+        <rect x="6" y="6" width="4.5" height="12" rx="1" fill="#ffffff" />
+        <rect x="13.5" y="6" width="4.5" height="8" rx="1" fill="#ffffff" />
+      </svg>
+    );
+  }
+
   // Cursor IDE
   if (lower.includes('cursor')) {
     return (
@@ -221,7 +299,7 @@ export const TechLogo: React.FC<TechLogoProps> = ({ name, className = 'h-4 w-4 s
     );
   }
 
-  // AWS / S3
+  // AWS / S3 / DMS
   if (lower.includes('aws') || lower.includes('s3') || lower.includes('dms')) {
     return (
       <svg viewBox="0 0 24 24" className={className} aria-label="AWS">

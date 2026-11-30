@@ -2,14 +2,20 @@ import React, { useState } from 'react';
 import { BentoCard } from './BentoCard';
 import { portfolioData } from '../data/portfolioData';
 import { TechLogo } from './TechLogo';
-import { Sparkles, Terminal, Bot, Layers, Database, Code2 } from 'lucide-react';
+import { Sparkles, Terminal, Bot, Layers, Database, Code2, Wrench, Kanban } from 'lucide-react';
 
 export const TechStackSection: React.FC = () => {
   const { skills } = portfolioData;
-  const [activeTab, setActiveTab] = useState<'all' | 'engineering' | 'ai'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'engineering' | 'testing' | 'ai'>('all');
 
   const getCategoryIcon = (category: string) => {
     const lower = category.toLowerCase();
+    if (lower.includes('testing')) {
+      return <Wrench className="h-4 w-4 text-teal-400" />;
+    }
+    if (lower.includes('agile') || lower.includes('project')) {
+      return <Kanban className="h-4 w-4 text-blue-400" />;
+    }
     if (lower.includes('ai') || lower.includes('model')) {
       return <Bot className="h-4 w-4 text-cyan-400" />;
     }
@@ -27,6 +33,8 @@ export const TechStackSection: React.FC = () => {
 
   const getGlowColor = (category: string) => {
     const lower = category.toLowerCase();
+    if (lower.includes('testing')) return 'rgba(20, 184, 166, 0.15)';
+    if (lower.includes('agile') || lower.includes('project')) return 'rgba(59, 130, 246, 0.15)';
     if (lower.includes('ai') || lower.includes('model')) return 'rgba(6, 182, 212, 0.15)';
     if (lower.includes('ide') || lower.includes('environment')) return 'rgba(139, 92, 246, 0.15)';
     if (lower.includes('frontend')) return 'rgba(16, 185, 129, 0.15)';
@@ -36,9 +44,17 @@ export const TechStackSection: React.FC = () => {
 
   const filteredCategories = skills.filter((cat) => {
     if (activeTab === 'all') return true;
-    const isAI = cat.category.toLowerCase().includes('ai') || cat.category.toLowerCase().includes('ide') || cat.category.toLowerCase().includes('model');
-    if (activeTab === 'ai') return isAI;
-    return !isAI; // engineering
+    const lower = cat.category.toLowerCase();
+    if (activeTab === 'engineering') {
+      return lower.includes('frontend') || lower.includes('backend') || (lower.includes('tools') && !lower.includes('testing'));
+    }
+    if (activeTab === 'testing') {
+      return lower.includes('testing') || lower.includes('agile') || lower.includes('project');
+    }
+    if (activeTab === 'ai') {
+      return lower.includes('ai') || lower.includes('ide') || lower.includes('model');
+    }
+    return true;
   });
 
   return (
@@ -48,18 +64,18 @@ export const TechStackSection: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
             <Sparkles className="h-4 w-4" />
-            Full-Stack & AI-Assisted Ecosystem
+            Full-Stack, Testing & AI Ecosystem
           </div>
           <h2 className="mt-1 text-xl font-extrabold text-white sm:text-2xl">
-            Technical Stack & Modern Workflows
+            Technical Stack, Testing & Tooling
           </h2>
           <p className="mt-1 text-xs text-zinc-400 max-w-2xl">
-            Combining production enterprise engineering with agentic AI tooling, local LLMs, and next-generation IDEs.
+            From production web frameworks and database query tuning to Docker containerization, API testing, email sandboxing, and agentic AI.
           </p>
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-1 text-xs font-medium">
+        <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-1 text-xs font-medium">
           <button
             onClick={() => setActiveTab('all')}
             className={`rounded-lg px-3 py-1.5 transition ${
@@ -68,7 +84,7 @@ export const TechStackSection: React.FC = () => {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            All Disciplines ({skills.length})
+            All Tools ({skills.length})
           </button>
           <button
             onClick={() => setActiveTab('engineering')}
@@ -81,6 +97,16 @@ export const TechStackSection: React.FC = () => {
             Core Web & Cloud (3)
           </button>
           <button
+            onClick={() => setActiveTab('testing')}
+            className={`rounded-lg px-3 py-1.5 transition ${
+              activeTab === 'testing'
+                ? 'bg-teal-500/20 text-teal-300 shadow-sm'
+                : 'text-zinc-400 hover:text-white'
+            }`}
+          >
+            Testing, SQL & Agile (2)
+          </button>
+          <button
             onClick={() => setActiveTab('ai')}
             className={`rounded-lg px-3 py-1.5 transition ${
               activeTab === 'ai'
@@ -88,7 +114,7 @@ export const TechStackSection: React.FC = () => {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            AI, Local LLMs & IDEs (3)
+            AI, LLMs & IDEs (3)
           </button>
         </div>
       </div>
@@ -113,7 +139,7 @@ export const TechStackSection: React.FC = () => {
                       {category.category}
                     </h3>
                     <span className="text-[10px] font-mono text-zinc-500">
-                      {category.skills.length} Tools & Frameworks
+                      {category.skills.length} Tools & Utilities
                     </span>
                   </div>
                 </div>
@@ -154,7 +180,7 @@ export const TechStackSection: React.FC = () => {
             </div>
 
             <div className="mt-4 pt-3 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-zinc-500">
-              <span>Domain Proficiency</span>
+              <span>Category</span>
               <span className="text-zinc-300">Active Workflow</span>
             </div>
           </BentoCard>

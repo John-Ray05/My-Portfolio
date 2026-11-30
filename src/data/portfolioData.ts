@@ -300,6 +300,25 @@ export const portfolioData: PortfolioData = {
       ],
     },
     {
+      category: "Testing & DevOps Tools",
+      description: "Local containerization, API verification, database query inspection & email delivery testing",
+      skills: [
+        { name: "Docker Desktop", detail: "Containerized local environments & multi-service stack orchestration" },
+        { name: "Postman", detail: "REST API contract testing, endpoint verification & collection mocking" },
+        { name: "phpMyAdmin", detail: "Visual SQL query analysis, index tuning & database administration" },
+        { name: "Mailtrap", detail: "Transactional single-sent email sandboxing & template verification" },
+        { name: "Gmail Integration", detail: "Automated bulk email delivery pipelines & SMTP event triggers" },
+      ],
+    },
+    {
+      category: "Agile & Project Management",
+      description: "Agile sprints, issue lifecycle management, backlog grooming & team collaboration",
+      skills: [
+        { name: "Jira", detail: "Agile sprint management, bug ticket tracking & cross-functional workflows" },
+        { name: "Trello", detail: "Kanban board task pipelines & visual backlog prioritization" },
+      ],
+    },
+    {
       category: "AI Assisted Dev",
       description: "Agentic coding and generative AI tools that multiply developer velocity",
       skills: [

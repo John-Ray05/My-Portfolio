@@ -8,6 +8,106 @@ interface TechLogoProps {
 export const TechLogo: React.FC<TechLogoProps> = ({ name, className = 'h-4 w-4 shrink-0' }) => {
   const lower = name.toLowerCase();
 
+  // Cursor IDE
+  if (lower.includes('cursor')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Cursor IDE">
+        <rect width="24" height="24" rx="5" fill="#171717" />
+        <path d="M7 6l10 5.5-5 1.5-1.5 5L7 6z" fill="#ffffff" />
+      </svg>
+    );
+  }
+
+  // VS Code
+  if (lower.includes('vs code') || lower.includes('vscode')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="VS Code">
+        <path d="M17.5 2.5l-9.8 8.8L4.2 8.4 2 9.7l4.3 3.4L2 16.5l2.2 1.3 3.5-2.9 9.8 8.8 4.5-2.2V4.7l-4.5-2.2zM17 18.2l-6-5.1 6-5.1v10.2z" fill="#007acc" />
+      </svg>
+    );
+  }
+
+  // Google Antigravity
+  if (lower.includes('antigravity') || lower.includes('anti gravity') || lower.includes('agy')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Google Antigravity">
+        <rect width="24" height="24" rx="5" fill="#090d16" />
+        <path d="M12 3v18M3 12h18M6 6l12 12M6 18L18 6" stroke="url(#agyGradLogo)" strokeWidth="2.5" strokeLinecap="round" />
+        <defs>
+          <linearGradient id="agyGradLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#38bdf8" />
+            <stop offset="50%" stopColor="#818cf8" />
+            <stop offset="100%" stopColor="#c084fc" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+
+  // Claude Code / Claude
+  if (lower.includes('claude')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Claude Code">
+        <rect width="24" height="24" rx="5" fill="#fef3c7" />
+        <path d="M13.5 4h-3v5H5.5v3h5v5h3v-5h5v-3h-5V4z" fill="#d97706" transform="rotate(45 12 12)" />
+        <circle cx="12" cy="12" r="3" fill="#b45309" />
+      </svg>
+    );
+  }
+
+  // OpenAI Codex
+  if (lower.includes('codex') || lower.includes('openai')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="OpenAI Codex">
+        <rect width="24" height="24" rx="5" fill="#10a37f" />
+        <path d="M12 6a6 6 0 0 1 6 6v1h-2v-1a4 4 0 0 0-4-4H9.4l1.3-1.3A6 6 0 0 1 12 6zM6 12a6 6 0 0 1 6-6h1v2h-1a4 4 0 0 0-4 4v2.6l-1.3-1.3A6 6 0 0 1 6 12zm12 0a6 6 0 0 1-6 6h-1v-2h1a4 4 0 0 0 4-4v-2.6l1.3 1.3c.4.8.7 1.7.7 2.7zm-6 6a6 6 0 0 1-6-6v-1h2v1a4 4 0 0 0 4 4h2.6l-1.3 1.3A6 6 0 0 1 12 18z" fill="#ffffff" />
+      </svg>
+    );
+  }
+
+  // Google Gemini
+  if (lower.includes('gemini')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Google Gemini">
+        <path d="M12 2C12 7.5 7.5 12 2 12C7.5 12 12 16.5 12 22C12 16.5 16.5 12 22 12C16.5 12 12 7.5 12 2Z" fill="url(#geminiGradLogo)" />
+        <defs>
+          <linearGradient id="geminiGradLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#1a73e8" />
+            <stop offset="50%" stopColor="#8ab4f8" />
+            <stop offset="100%" stopColor="#c58af9" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+
+  // Ollama
+  if (lower.includes('ollama')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Ollama">
+        <rect width="24" height="24" rx="5" fill="#ffffff" />
+        <path d="M8 6h3v4h2V6h3v5l-2 2v4h-2v-3h-2v3H8v-5l-1-2V6h1zm2 2v2h1V8h-1zm4 0v2h1V8h-1z" fill="#090a0f" />
+      </svg>
+    );
+  }
+
+  // Qwen / Qwen Code
+  if (lower.includes('qwen')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="Qwen Code">
+        <rect width="24" height="24" rx="5" fill="url(#qwenGradLogo)" />
+        <circle cx="11" cy="11" r="5" fill="none" stroke="#ffffff" strokeWidth="2" />
+        <path d="M15 15l4 4" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" />
+        <defs>
+          <linearGradient id="qwenGradLogo" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#6366f1" />
+            <stop offset="100%" stopColor="#a855f7" />
+          </linearGradient>
+        </defs>
+      </svg>
+    );
+  }
+
   // Vue
   if (lower.includes('vue')) {
     return (
@@ -122,7 +222,7 @@ export const TechLogo: React.FC<TechLogoProps> = ({ name, className = 'h-4 w-4 s
   }
 
   // AWS / S3
-  if (lower.includes('aws') || lower.includes('s3')) {
+  if (lower.includes('aws') || lower.includes('s3') || lower.includes('dms')) {
     return (
       <svg viewBox="0 0 24 24" className={className} aria-label="AWS">
         <rect width="24" height="24" rx="4" fill="#232f3e" />
@@ -141,7 +241,7 @@ export const TechLogo: React.FC<TechLogoProps> = ({ name, className = 'h-4 w-4 s
         <path d="M21.5 3.5l-9.2 17c-.3.5-1 .5-1.3 0L1.8 3.5c-.3-.5.1-1.1.7-1l9.3 2 9-2c.6-.1 1 .5.7 1z" fill="url(#viteGradTech)" />
         <path d="M12.8 3.2L5.5 17.5l5.5-2.5-2.2 4.5 7.8-12-5.5 2.5 1.7-6.8z" fill="#ffc700" />
         <defs>
-          <linearGradient id="viteGradTech" x1="0" y1="0" x2="1" y2="1">
+          <linearGradient id="viteGradTech" x1="0%" y1="0%" x2="100%" y2="100%">
             <stop offset="0%" stopColor="#41d1ff" />
             <stop offset="100%" stopColor="#bd34fe" />
           </linearGradient>

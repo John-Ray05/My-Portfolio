@@ -9,6 +9,7 @@ import { ContactCard } from './components/ContactCard';
 import { PhilosophyCard } from './components/PhilosophyCard';
 import { MilestoneCard } from './components/MilestoneCard';
 import { EducationSection } from './components/EducationSection';
+import { TechStackSection } from './components/TechStackSection';
 import { CommandPalette } from './components/CommandPalette';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { Footer } from './components/Footer';
@@ -74,9 +75,7 @@ export function App() {
             <MilestoneCard />
 
             {/* 4. Tech Stack Card (1x1) */}
-            <div id="stack" className="contents">
-              <TechStackCard />
-            </div>
+            <TechStackCard />
 
             {/* 5. Live Focus / Activity Card (1x1) */}
             <StatusCard />
@@ -185,6 +184,9 @@ export function App() {
 
           {/* Section: Education & Student Leadership */}
           <EducationSection />
+
+          {/* Section: Comprehensive Tech Stack & AI Workflows */}
+          <TechStackSection />
 
           {/* Engineering Case Study / Deep Dive */}
           <section>

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { BentoCard } from './BentoCard';
 import { portfolioData } from '../data/portfolioData';
-import { Terminal } from 'lucide-react';
+import { Terminal, ArrowUpRight } from 'lucide-react';
 import { TechLogo } from './TechLogo';
 
 export const TechStackCard: React.FC = () => {
@@ -20,16 +20,23 @@ export const TechStackCard: React.FC = () => {
             </span>
             <h3 className="text-sm font-bold text-white">Tech Stack</h3>
           </div>
-          <span className="text-[11px] font-mono text-zinc-500">Core Tools</span>
+          <a
+            href="#stack"
+            aria-label="Jump to full tech stack section"
+            className="text-[11px] font-mono text-indigo-400 hover:text-indigo-300 transition inline-flex items-center gap-0.5"
+          >
+            <span>Full Stack</span>
+            <ArrowUpRight className="h-3 w-3" />
+          </a>
         </div>
 
         {/* Category Tabs */}
-        <div className="mt-3 flex gap-1 rounded-xl border border-white/5 bg-white/[0.02] p-1">
-          {skills.map((cat) => (
+        <div className="mt-3 flex gap-1 rounded-xl border border-white/5 bg-white/[0.02] p-1 overflow-x-auto">
+          {skills.slice(0, 4).map((cat) => (
             <button
               key={cat.category}
               onClick={() => setActiveCategory(cat.category)}
-              className={`flex-1 rounded-lg px-2 py-1 text-[11px] font-medium transition-all ${
+              className={`flex-1 whitespace-nowrap rounded-lg px-2 py-1 text-[11px] font-medium transition-all ${
                 activeCategory === cat.category
                   ? 'bg-white/10 text-white shadow-sm'
                   : 'text-zinc-400 hover:text-zinc-200'
@@ -42,21 +49,24 @@ export const TechStackCard: React.FC = () => {
 
         {/* Skill Badges with Official Logos */}
         <div className="mt-4 flex flex-wrap gap-2">
-          {currentCategory?.skills.map((skill) => (
+          {currentCategory?.skills.slice(0, 6).map((skill) => (
             <div
               key={skill.name}
               className="group/skill flex items-center gap-2 rounded-lg border border-white/5 bg-white/[0.03] px-2.5 py-1.5 text-xs font-mono text-zinc-300 transition hover:border-indigo-500/30 hover:bg-indigo-500/5 hover:text-white"
             >
-              <TechLogo name={skill.name} className="h-4 w-4 shrink-0 transition group-hover/skill:scale-110" />
+              <TechLogo name={skill.name} className="h-3.5 w-3.5 shrink-0 transition group-hover/skill:scale-110" />
               <span>{skill.name}</span>
             </div>
           ))}
         </div>
       </div>
 
-      <p className="pt-4 text-[11px] text-zinc-500">
-        Selected for reliability, developer velocity & performance.
-      </p>
+      <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-500">
+        <span>Includes AI & Local LLMs</span>
+        <a href="#stack" className="text-indigo-400 hover:underline">
+          Explore all →
+        </a>
+      </div>
     </BentoCard>
   );
 };

@@ -43,10 +43,12 @@ export interface OrganizationItem {
 
 export interface SkillCategory {
   category: string;
+  description?: string;
   skills: {
     name: string;
     level?: string;
     icon?: string;
+    detail?: string;
   }[];
 }
 

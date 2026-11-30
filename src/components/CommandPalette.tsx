@@ -102,16 +102,18 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
         onClose();
       },
     },
-    ...portfolioData.projects.map((p) => ({
-      id: `proj-${p.id}`,
-      label: `Project: ${p.title}`,
-      icon: <ExternalLink className="h-4 w-4 text-zinc-400" />,
-      perform: () => {
-        if (p.liveUrl) window.open(p.liveUrl, '_blank');
-        else if (p.githubUrl) window.open(p.githubUrl, '_blank');
-        onClose();
-      },
-    })),
+    ...portfolioData.projects
+      .filter((p) => Boolean(p.liveUrl || p.githubUrl))
+      .map((p) => ({
+        id: `proj-${p.id}`,
+        label: `Project: ${p.title}`,
+        icon: <ExternalLink className="h-4 w-4 text-zinc-400" />,
+        perform: () => {
+          if (p.liveUrl) window.open(p.liveUrl, '_blank');
+          else if (p.githubUrl) window.open(p.githubUrl, '_blank');
+          onClose();
+        },
+      })),
   ];
 
   const filtered = actions.filter((a) =>

@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { Search, FolderGit2, Mail, Download, Layers, ExternalLink, X, GraduationCap } from 'lucide-react';
+import { Search, FolderGit2, Mail, Download, Layers, ExternalLink, X, GraduationCap, Sun, Moon, Award } from 'lucide-react';
 
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
-export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose }) => {
+export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, theme, onToggleTheme }) => {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
@@ -47,11 +49,33 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       },
     },
     {
+      id: 'certifications',
+      label: 'View Certifications & Achievements',
+      icon: <Award className="h-4 w-4 text-amber-400" />,
+      perform: () => {
+        window.location.hash = '#certifications';
+        onClose();
+      },
+    },
+    {
       id: 'stack',
       label: 'Explore Tech Stack',
       icon: <Layers className="h-4 w-4 text-sky-400" />,
       perform: () => {
         window.location.hash = '#stack';
+        onClose();
+      },
+    },
+    {
+      id: 'theme',
+      label: theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+      icon: theme === 'dark' ? (
+        <Sun className="h-4 w-4 text-amber-400" />
+      ) : (
+        <Moon className="h-4 w-4 text-indigo-400" />
+      ),
+      perform: () => {
+        onToggleTheme();
         onClose();
       },
     },
@@ -62,7 +86,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       perform: () => {
         const a = document.createElement('a');
         a.href = portfolioData.personal.resumeUrl;
-        a.download = 'John_Resume.pdf';
+        a.download = 'John_Ray_Siglos_Resume.pdf';
         a.click();
         onClose();
       },
@@ -72,7 +96,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       label: 'Get in Touch / Copy Email',
       icon: <Mail className="h-4 w-4 text-emerald-400" />,
       perform: () => {
-        const email = portfolioData.socials.find((s) => s.platform.toLowerCase() === 'email')?.username || 'john@example.com';
+        const email = portfolioData.socials.find((s) => s.platform.toLowerCase() === 'email')?.username || 'johnraysiglos@gmail.com';
         navigator.clipboard.writeText(email);
         alert(`Copied ${email} to clipboard!`);
         onClose();

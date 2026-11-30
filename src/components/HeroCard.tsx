@@ -61,7 +61,12 @@ export const HeroCard: React.FC = () => {
         <div className="flex items-center gap-4">
           <div className="relative flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-500/30 bg-gradient-to-tr from-indigo-600/30 via-violet-600/20 to-cyan-500/20 p-0.5 shadow-lg shadow-indigo-500/10">
             <span className="font-mono text-2xl font-bold tracking-tight text-white">
-              {personal.name.slice(0, 2).toUpperCase()}
+              {(() => {
+                const parts = personal.name.trim().split(/\s+/);
+                return parts.length >= 2
+                  ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase()
+                  : personal.name.slice(0, 2).toUpperCase();
+              })()}
             </span>
             <div className="absolute -bottom-1 -right-1 rounded-full border-2 border-background bg-indigo-500 p-0.5 text-white">
               <Sparkles className="h-3 w-3" />

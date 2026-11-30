@@ -1,12 +1,14 @@
 import React from 'react';
 import { portfolioData } from '../data/portfolioData';
-import { Command, Download } from 'lucide-react';
+import { Command, Download, Sun, Moon } from 'lucide-react';
 
 interface NavbarProps {
   onOpenCommand: () => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand, theme, onToggleTheme }) => {
   const { personal } = portfolioData;
 
   return (
@@ -44,6 +46,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
             <a href="#education" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
               Education
             </a>
+            <a href="#certifications" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
+              Certifications
+            </a>
             <a href="#stack" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
               Stack
             </a>
@@ -52,10 +57,24 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
             </a>
           </nav>
 
+          {/* Theme Toggle */}
+          <button
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 transition hover:border-white/20 hover:bg-white/[0.06] hover:text-white"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-4 w-4 text-amber-400" />
+            ) : (
+              <Moon className="h-4 w-4 text-indigo-500" />
+            )}
+          </button>
+
           {/* Resume CTA */}
           <a
             href={personal.resumeUrl}
-            download="John_Resume.pdf"
+            download="John_Ray_Siglos_Resume.pdf"
             className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-1.5 text-xs font-semibold text-indigo-300 transition hover:bg-indigo-500/20"
           >
             <Download className="h-3.5 w-3.5" />

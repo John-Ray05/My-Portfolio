@@ -30,7 +30,7 @@ export const ResumeCard: React.FC = () => {
       <div className="mt-4 flex flex-col gap-2">
         <a
           href={personal.resumeUrl}
-          download="John_Resume.pdf"
+          download="John_Ray_Siglos_Resume.pdf"
           className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white/10 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/20 active:scale-[0.98]"
         >
           <Download className="h-3.5 w-3.5" />

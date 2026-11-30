@@ -8,12 +8,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#090a0f',
+        background: 'rgb(var(--color-background) / <alpha-value>)',
         surface: {
-          50: '#12141c',
-          100: '#171924',
-          200: '#1f2232',
-          300: '#2a2e42',
+          50: 'rgb(var(--color-surface-50) / <alpha-value>)',
+          100: 'rgb(var(--color-surface-100) / <alpha-value>)',
+          200: 'rgb(var(--color-surface-200) / <alpha-value>)',
+          300: 'rgb(var(--color-surface-300) / <alpha-value>)',
         },
         accent: {
           blue: '#3b82f6',

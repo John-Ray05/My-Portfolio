@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroCard } from './components/HeroCard';
 import { ProjectCard } from './components/ProjectCard';
@@ -6,21 +6,45 @@ import { TechStackCard } from './components/TechStackCard';
 import { StatusCard } from './components/StatusCard';
 import { ResumeCard } from './components/ResumeCard';
 import { ContactCard } from './components/ContactCard';
-import { PhilosophyCard } from './components/PhilosophyCard';
 import { MilestoneCard } from './components/MilestoneCard';
 import { EducationSection } from './components/EducationSection';
+import { CertificationsSection } from './components/CertificationsSection';
 import { TechStackSection } from './components/TechStackSection';
+import { ContactSection } from './components/ContactSection';
 import { CommandPalette } from './components/CommandPalette';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { Footer } from './components/Footer';
 import { portfolioData } from './data/portfolioData';
 import { Project } from './types';
-import { Briefcase, GraduationCap, LayoutGrid, Github, ArrowRight, Mail } from 'lucide-react';
+import { Briefcase, GraduationCap, LayoutGrid } from 'lucide-react';
 
 export function App() {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<Project | null>(null);
   const [activeFilter, setActiveFilter] = useState<'all' | 'professional' | 'college'>('all');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // ignore
+    }
+  }, [theme]);
+
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   const flagshipProject = portfolioData.projects.find((p) => p.featured) || portfolioData.projects[0];
 
@@ -41,12 +65,18 @@ export function App() {
 
       <div className="relative z-10 flex min-h-screen flex-col">
         {/* Navigation Bar */}
-        <Navbar onOpenCommand={() => setIsCommandOpen(true)} />
+        <Navbar
+          onOpenCommand={() => setIsCommandOpen(true)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
 
         {/* Command Palette Modal */}
         <CommandPalette
           isOpen={isCommandOpen}
           onClose={() => setIsCommandOpen(false)}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
 
         {/* Interactive Case Study Modal */}
@@ -148,50 +178,19 @@ export function App() {
                 />
               ))}
             </div>
-
-            {/* Step 7: Clear Next Step Banner */}
-            <div className="mt-8 rounded-2xl border border-white/10 bg-gradient-to-r from-surface-100 via-surface-50 to-surface-100 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="space-y-1 text-center sm:text-left">
-                <h3 className="text-base sm:text-lg font-bold text-white">
-                  Looking for deeper technical walk-throughs or code samples?
-                </h3>
-                <p className="text-xs text-zinc-400 max-w-xl">
-                  Explore open repositories on GitHub, or reach out directly to discuss how my frontend & full-stack experience can support your team.
-                </p>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3 shrink-0">
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
-                >
-                  <Github className="h-4 w-4" />
-                  View GitHub
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
-                >
-                  <Mail className="h-4 w-4" />
-                  Let's Talk
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
           </section>
 
           {/* Section: Education & Student Leadership */}
           <EducationSection />
 
+          {/* Section: Certifications & Achievements (Teaser) */}
+          <CertificationsSection />
+
           {/* Section: Comprehensive Tech Stack & AI Workflows */}
           <TechStackSection />
 
-          {/* Engineering Case Study / Deep Dive */}
-          <section>
-            <PhilosophyCard />
-          </section>
+          {/* Section: Contact & Social Profiles */}
+          <ContactSection />
         </main>
 
         {/* Footer */}

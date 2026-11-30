@@ -8,6 +8,17 @@ interface TechLogoProps {
 export const TechLogo: React.FC<TechLogoProps> = ({ name, className = 'h-4 w-4 shrink-0' }) => {
   const lower = name.toLowerCase();
 
+  // PixiJS
+  if (lower.includes('pixi')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} aria-label="PixiJS">
+        <rect width="24" height="24" rx="5" fill="#e72264" />
+        <path d="M7.5 18V6h5.2a4.3 4.3 0 0 1 0 8.6H10V18H7.5zm2.5-5.6h2.6a2.1 2.1 0 0 0 0-4.2H10v4.2z" fill="#ffffff" />
+        <circle cx="17.5" cy="16.5" r="1.5" fill="#ffffff" />
+      </svg>
+    );
+  }
+
   // Docker Desktop
   if (lower.includes('docker')) {
     return (

@@ -6,7 +6,7 @@ import { Mail, Check, Copy, Github, Linkedin, ExternalLink } from 'lucide-react'
 export const ContactCard: React.FC = () => {
   const [copied, setCopied] = useState(false);
   const emailSocial = portfolioData.socials.find((s) => s.platform.toLowerCase() === 'email');
-  const emailAddress = emailSocial?.username || 'john@example.com';
+  const emailAddress = emailSocial?.username || 'johnraysiglos@gmail.com';
 
   const copyEmail = async () => {
     try {
@@ -19,18 +19,14 @@ export const ContactCard: React.FC = () => {
   };
 
   const getSocialIcon = (platform: string) => {
-    switch (platform.toLowerCase()) {
-      case 'github':
-        return <Github className="h-4 w-4" />;
-      case 'linkedin':
-        return <Linkedin className="h-4 w-4" />;
-      default:
-        return <ExternalLink className="h-4 w-4" />;
-    }
+    const p = platform.toLowerCase();
+    if (p.startsWith('github')) return <Github className="h-4 w-4" />;
+    if (p === 'linkedin') return <Linkedin className="h-4 w-4" />;
+    return <ExternalLink className="h-4 w-4" />;
   };
 
   return (
-    <BentoCard id="contact" className="md:col-span-1 justify-between" glowColor="rgba(56, 189, 248, 0.15)">
+    <BentoCard className="md:col-span-1 justify-between" glowColor="rgba(56, 189, 248, 0.15)">
       <div>
         <div className="flex items-center justify-between">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-400">

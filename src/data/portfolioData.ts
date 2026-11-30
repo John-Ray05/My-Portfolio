@@ -1,5 +1,8 @@
 import { PortfolioData } from '../types';
 
+const asset = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
 /**
  * PORTFOLIO DATA CONFIGURATION
  * ------------------------------------------------------------------
@@ -19,7 +22,7 @@ export const portfolioData: PortfolioData = {
       text: "Open to Full-Time Remote / Hybrid",
     },
     avatarUrl: "",
-    resumeUrl: "/resume.pdf",
+    resumeUrl: asset("/resume.pdf"),
   },
 
   milestone: {
@@ -51,7 +54,7 @@ export const portfolioData: PortfolioData = {
       role: "Frontend Developer & Frontend API (Backend)",
       category: "professional",
       liveUrl: "https://customizer.riddell.com/",
-      thumbnailUrl: "/projects/customizer-core.jpg",
+      thumbnailUrl: asset("/projects/customizer-core.jpg"),
       challengeSolved: "Migrated 100K+ legacy orders via AWS DMS with indexed search for instant US reordering; resolved high-DPI canvas memory spikes.",
       liveBrandLinks: [
         { name: "Riddell", url: "https://customizer.riddell.com/", code: "RDL" },
@@ -90,7 +93,7 @@ export const portfolioData: PortfolioData = {
       featured: false,
       role: "Frontend Developer & SRE Resolver",
       category: "professional",
-      thumbnailUrl: "/projects/qstrike-builder.png",
+      thumbnailUrl: asset("/projects/qstrike-builder.png"),
       challengeSolved: "Resolved numerous critical SRE rendering incidents affecting font stroke geometry, curved text warping, and dynamic typography behaviors on sport fabric layers.",
       caseStudy: {
         summary: "Qstrike Builder is the fundamental rendering engine installed across all brand customizers, backend services, and picker tools. Every single uniform design created across the 9 apparel brands flows directly through this engine to compute layers, color patterns, trims, and text placements.",
@@ -118,7 +121,7 @@ export const portfolioData: PortfolioData = {
       role: "Capstone Leader & Full-Stack Lead Developer",
       category: "college",
       githubUrl: "https://gitlab.com/brgyis/abram",
-      thumbnailUrl: "/projects/bims-v2.png",
+      thumbnailUrl: asset("/projects/bims-v2.png"),
       challengeSolved: "Digitized manual barangay workflows into automated, ready-to-print official certificates with QR code verification, eliminating days of administrative wait times.",
       caseStudy: {
         summary: "BIMS-V2 was developed as a comprehensive e-governance capstone project for a local barangay community of 4,000+ residents. It replaced slow, paper-based ledgers with a digitized database for resident profiling, dispute blotters, and on-demand certificate generation.",
@@ -145,7 +148,7 @@ export const portfolioData: PortfolioData = {
       featured: false,
       role: "Frontend Developer",
       category: "professional",
-      thumbnailUrl: "/projects/uniform-picker.png",
+      thumbnailUrl: asset("/projects/uniform-picker.png"),
       challengeSolved: "Decoupled category discovery and uniform style filtering from the heavy 3D customizer into an independent, reusable micro-frontend.",
       caseStudy: {
         summary: "The Uniform Picker is an embeddable component module created to streamline uniform browsing before entering the customizer. It allows users to filter by sport, gender, cut, and sleeve style, seamlessly passing selections into the 3D builder.",
@@ -172,7 +175,7 @@ export const portfolioData: PortfolioData = {
       featured: false,
       role: "Frontend Developer",
       category: "college",
-      thumbnailUrl: "/projects/deskko.jpg",
+      thumbnailUrl: asset("/projects/deskko.jpg"),
       challengeSolved: "Constructed dynamic date-range conflict detection in Formik to prevent double-booking of shared office desks.",
       caseStudy: {
         summary: "Deskko was created to solve hybrid office workspace friction, allowing employees to view office layouts, check seat availability, and book desks for specified timeframes.",
@@ -199,7 +202,7 @@ export const portfolioData: PortfolioData = {
       featured: false,
       role: "Frontend & Mobile Developer",
       category: "college",
-      thumbnailUrl: "/projects/finding-dormie.jpg",
+      thumbnailUrl: asset("/projects/finding-dormie.jpg"),
       challengeSolved: "Optimized mobile map marker clustering and geolocation querying for smooth scrolling on low-end smartphones.",
       caseStudy: {
         summary: "Finding Dormie addressed student housing challenges around university campuses by giving students a reliable directory of inspected dormitories with prices, amenities, and location pins.",
@@ -225,7 +228,7 @@ export const portfolioData: PortfolioData = {
       graduatedYear: "2024",
       period: "2020 – 2024",
       location: "Apalit, Pampanga",
-      logo: "/education/lvcc.jpg",
+      logo: asset("/education/lvcc.jpg"),
       badge: "College • BSIS (2024)",
       highlights: [
         "Capstone Team Leader & Solo/Lead Full-Stack Developer for BIMS-V2 (E-Governance Portal)",
@@ -239,7 +242,7 @@ export const portfolioData: PortfolioData = {
       graduatedYear: "2019",
       period: "2017 – 2019",
       location: "Philippines",
-      logo: "/education/aics.jpg",
+      logo: asset("/education/aics.jpg"),
       badge: "Senior High • ICT (2019)",
       highlights: [
         "Technical-Vocational-Livelihood (TVL) track specializing in ICT and computer programming",
@@ -253,7 +256,7 @@ export const portfolioData: PortfolioData = {
       name: "Association of Computer Majors (AIM)",
       role: "Department Head of Creatives",
       period: "College Leadership Term",
-      logo: "/education/aim.jpg",
+      logo: asset("/education/aim.jpg"),
       highlights: [
         "Led and managed the Creative Department, directing UI/UX visual design, branding, and event marketing assets",
         "Spearheaded technical workshops and computer science department initiatives",

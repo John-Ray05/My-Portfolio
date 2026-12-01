@@ -215,8 +215,6 @@ export const ContactSection: React.FC = () => {
                 { label: 'Full-Time Remote', detail: 'Preferred work arrangement' },
                 { label: 'Hybrid (Manila)', detail: 'On-site / mixed schedule' },
                 { label: 'Freelance / Contract', detail: 'Project-based engagements' },
-                { label: 'Technical Consulting', detail: 'Architecture & code reviews' },
-                { label: 'Open Source Contributions', detail: 'Side projects & OSS collab' },
               ].map((item) => (
                 <div
                   key={item.label}

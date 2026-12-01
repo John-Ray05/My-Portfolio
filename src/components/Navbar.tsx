@@ -50,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand, theme, onToggleTh
               Stack
             </a>
             <a href="#certifications" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
-              Certifications
+              Courses &amp; Certificates
             </a>
             <a href="#contact" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
               Contact

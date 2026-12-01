@@ -62,7 +62,7 @@ export const TechStackCard: React.FC = () => {
       </div>
 
       <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[11px] text-zinc-500">
-        <span>Includes AI & Local LLMs</span>
+        <span>Frameworks, tooling & tests</span>
         <a href="#stack" className="text-indigo-400 hover:underline">
           Explore all →
         </a>

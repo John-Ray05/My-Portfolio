@@ -26,7 +26,7 @@ export const portfolioData: PortfolioData = {
   },
 
   experience: {
-    title: "Software Developer",
+    title: "Associate Software Engineer",
     period: "July 2024 - Present",
     summary: "Production Vue, TypeScript, and Laravel applications for a US sports equipment and apparel platform.",
     note: "Converted from intern to full-time developer before graduation in July 2024.",
@@ -35,20 +35,11 @@ export const portfolioData: PortfolioData = {
   nowPlayingOrDoing: {
     type: "coding",
     title: "Current Focus",
-    subtitle: "Full-Stack Architecture & AI Tooling",
-    details: "Exploring Vue 3, TypeScript, Laravel APIs & local LLM workflows",
+    subtitle: "Testing & AI-Assisted Workflows",
+    details: "Deepening unit testing and AI-assisted refactoring workflows",
   },
 
   projects: [
-    {
-      id: "movie-diary",
-      title: "Movie Diary",
-      tagline: "Angular movie watchlist with a local REST API",
-      description: "Track films to watch, currently watching, and watched. Search your list, add movies, explore details, and archive entries through an Angular interface backed by JSON Server.",
-      tags: ["Angular", "JSON Server", "REST API"],
-      category: "personal",
-      githubUrl: "https://github.com/John-Ray05/Movie-Diary-Full-Stack",
-    },
     {
       id: "core-customizer",
       title: "Enterprise 2D Product Customizer",
@@ -114,6 +105,7 @@ export const portfolioData: PortfolioData = {
       featured: false,
       role: "Capstone Leader & Full-Stack Lead Developer",
       category: "college",
+      githubUrl: "https://github.com/John-Ray05/BIMS_V2",
       thumbnailUrl: asset("/projects/bims-v2.png"),
       challengeSolved: "Digitized manual barangay workflows into automated, ready-to-print official certificates with QR code verification, eliminating days of administrative wait times.",
       caseStudy: {
@@ -168,7 +160,7 @@ export const portfolioData: PortfolioData = {
       featured: false,
       role: "Frontend Developer",
       category: "college",
-      thumbnailUrl: asset("/projects/deskko.jpg"),
+      thumbnailUrl: asset("/projects/deskko.webp"),
       challengeSolved: "Constructed dynamic date-range conflict detection in Formik to prevent double-booking of shared office desks.",
       caseStudy: {
         summary: "Deskko was created to solve hybrid office workspace friction, allowing employees to view office layouts, check seat availability, and book desks for specified timeframes.",
@@ -195,7 +187,7 @@ export const portfolioData: PortfolioData = {
       featured: false,
       role: "Frontend & Mobile Developer",
       category: "college",
-      thumbnailUrl: asset("/projects/finding-dormie.jpg"),
+      thumbnailUrl: asset("/projects/finding-dormie.webp"),
       challengeSolved: "Optimized mobile map marker clustering and geolocation querying for smooth scrolling on low-end smartphones.",
       caseStudy: {
         summary: "Finding Dormie addressed student housing challenges around university campuses by giving students a reliable directory of inspected dormitories with prices, amenities, and location pins.",
@@ -210,6 +202,25 @@ export const portfolioData: PortfolioData = {
           "Expo Location integration for automatic distance sorting based on current user coordinates.",
         ],
         roleBreakdown: "Frontend mobile developer responsible for React Native navigation, map integration, and profile screens.",
+      },
+    },
+    {
+      id: "movie-diary",
+      title: "Movie Diary",
+      tagline: "Angular movie watchlist with a local REST API",
+      description: "Track films to watch, currently watching, and watched. Search your list, add movies, explore details, and archive entries through an Angular interface backed by JSON Server.",
+      tags: ["Angular", "JSON Server", "REST API", "Jasmine", "Karma"],
+      category: "personal",
+      githubUrl: "https://github.com/John-Ray05/Movie-Diary-Full-Stack",
+      caseStudy: {
+        summary: "A personal Angular watchlist backed by a local JSON Server REST API, with unit tests for data operations and user-facing error handling.",
+        keyAchievements: [],
+        technicalHighlights: [
+          "Jasmine/Karma service tests use Angular HTTP mocks to verify request failures and partial bulk archive results.",
+          "Search tests cover title, genre, year, case normalization, and exclusion of archived movies.",
+          "Form and bulk-selection tests cover validation, zero ratings, saved state, failure messages, and retries.",
+        ],
+        roleBreakdown: "Personal project covering Angular UI development, REST API integration, and unit testing.",
       },
     },
   ],
@@ -257,19 +268,6 @@ export const portfolioData: PortfolioData = {
         "Focused on enterprise information systems, web architectures, and database engineering",
       ],
     },
-    {
-      institution: "Asian Institute of Computer Studies (AICS)",
-      degree: "Senior High School – Information and Communications Technology (ICT)",
-      graduatedYear: "2019",
-      period: "2017 – 2019",
-      location: "Philippines",
-      logo: asset("/education/aics.jpg"),
-      badge: "Senior High • ICT (2019)",
-      highlights: [
-        "Technical-Vocational-Livelihood (TVL) track specializing in ICT and computer programming",
-        "Formed the early foundation for software logic, object-oriented concepts, and web fundamentals",
-      ],
-    },
   ],
 
   organizations: [
@@ -280,7 +278,7 @@ export const portfolioData: PortfolioData = {
       logo: asset("/education/aim.jpg"),
       highlights: [
         "Led and managed the Creative Department, directing UI/UX visual design, branding, and event marketing assets",
-        "Spearheaded technical workshops and computer science department initiatives",
+        "Organized technical workshops for Information Systems students",
         "Bridged creative visual design with technical engineering across student organization programs",
       ],
     },
@@ -323,14 +321,14 @@ export const portfolioData: PortfolioData = {
         { name: "Vite", level: "Expert", detail: "Library mode, HMR, custom rollup configs" },
         { name: "Git & GitHub", level: "Expert", detail: "Version control, branching & actions" },
         { name: "GitLab", level: "Advanced", detail: "CI/CD pipelines & self-hosted repos" },
+        { name: "Docker", detail: "Containerized local development environments" },
       ],
     },
     {
-      category: "Testing & DevOps Tools",
-      description: "Containerized development environments and API verification",
+      category: "Testing",
+      description: "Angular unit tests in the Movie Diary personal project",
       skills: [
-        { name: "Docker Desktop", detail: "Containerized local environments & multi-service stack orchestration" },
-        { name: "Postman", detail: "REST API contract testing, endpoint verification & collection mocking" },
+        { name: "Jasmine / Karma", detail: "Movie Diary: HTTP errors, archive failures, search filtering, and form validation" },
       ],
     },
   ],
@@ -340,12 +338,6 @@ export const portfolioData: PortfolioData = {
       platform: "GitHub",
       url: "https://github.com/John-Ray05",
       username: "John-Ray05",
-      icon: "Github",
-    },
-    {
-      platform: "GitHub Dev",
-      url: "https://github.com/John-Ray-DEV",
-      username: "John-Ray-DEV",
       icon: "Github",
     },
     {

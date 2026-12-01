@@ -11,7 +11,7 @@ export function CertificationsSection() {
       <div className="border-b border-white/[0.08] pb-4">
         <h2 id="certifications-title" className="flex items-center gap-2 text-xl font-extrabold text-white sm:text-2xl">
           <Award aria-hidden="true" className="h-5 w-5 text-amber-400" />
-          Certifications
+          Courses &amp; Certificates
         </h2>
         <p className="mt-2 text-sm text-zinc-400">Course certificates in Laravel, PHP, and Angular.</p>
       </div>

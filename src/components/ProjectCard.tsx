@@ -86,10 +86,10 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
               <img
                 src={project.thumbnailUrl}
                 alt={project.title}
-                className="h-32 sm:h-36 w-full object-cover object-top transition duration-300 group-hover/thumb:scale-105 opacity-90 group-hover/thumb:opacity-100"
+                className={`h-32 sm:h-36 w-full transition duration-300 group-hover/thumb:scale-105 ${project.id === 'core-customizer' ? 'object-contain' : 'object-cover object-top'}`}
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-20" />
               <div className="absolute bottom-2 right-2 rounded-lg bg-black/60 px-2 py-0.5 text-[10px] font-mono text-zinc-300 backdrop-blur-sm opacity-0 group-hover/thumb:opacity-100 transition">
                 Click to explore case study
               </div>

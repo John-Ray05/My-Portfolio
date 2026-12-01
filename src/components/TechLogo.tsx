@@ -8,6 +8,17 @@ interface TechLogoProps {
 export const TechLogo: React.FC<TechLogoProps> = ({ name, className = 'h-4 w-4 shrink-0' }) => {
   const lower = name.toLowerCase();
 
+  // Angular
+  if (lower.includes('angular')) {
+    return (
+      <svg viewBox="0 0 24 24" className={className} role="img" aria-label="Angular">
+        <path d="M12 1 2 4.5l1.6 14L12 23l8.4-4.5L22 4.5 12 1z" fill="#dd0031" />
+        <path d="M12 1v22l8.4-4.5L22 4.5 12 1z" fill="#c3002f" />
+        <path d="m12 4-6.4 14h2.5l1.3-3.2h5.2l1.3 3.2h2.5L12 4zm0 4.7 1.7 4.1h-3.4L12 8.7z" fill="#fff" />
+      </svg>
+    );
+  }
+
   // PixiJS
   if (lower.includes('pixi')) {
     return (

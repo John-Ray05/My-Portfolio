@@ -294,6 +294,7 @@ export const portfolioData: PortfolioData = {
         { name: "Vue 3", level: "Expert", detail: "Composition API, reactive refs, script setup" },
         { name: "Pinia", level: "Expert", detail: "Modular store architecture & state persistence" },
         { name: "React & React Native", level: "Advanced", detail: "Hooks, Expo SDK 48, React Native Maps" },
+        { name: "Angular", detail: "Movie Diary watchlist, forms, and REST API integration" },
         { name: "TypeScript", level: "Expert", detail: "Strict typing, generics, .d.ts emission" },
         { name: "Inertia.js", level: "Advanced", detail: "Server-driven monolithic SPAs" },
         { name: "Tailwind CSS", level: "Expert", detail: "Utility-first design & custom animations" },

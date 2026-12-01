@@ -26,15 +26,10 @@ The build checks TypeScript and writes the site to `dist/`. The GitHub Pages wor
 - Store project previews under `public/projects/`; prefer WebP below 200 KB.
 - The customizer wireframe is an illustration, not an employer screenshot.
 
-## Rebuild the CV
+## Portfolio CV
 
-The editable CV source is `scripts/build_resume.py`. It generates text in reading order instead of overlaying edits onto an existing PDF.
+`public/resume.pdf` is the user-selected `John-Ray-Siglos-Resume.pdf`. All portfolio download buttons use this exact PDF. Replace it only with a newly selected or explicitly approved CV.
 
-```sh
-python -m pip install reportlab
-python scripts/build_resume.py
-```
-
-Render and visually inspect `public/resume.pdf` before publishing. Run `npm run build` afterwards to include it in `dist/`.
+`scripts/build_resume.py` is an alternative draft generator, not the source of the selected CV; running it overwrites `public/resume.pdf`. Do not run it for routine portfolio updates. The normal `npm run build` copies the selected PDF into `dist/` without regenerating it.
 
 The testing entry refers to Jasmine/Karma tests in the separate [Movie Diary project](https://github.com/John-Ray05/Movie-Diary-Full-Stack), not to production testing experience or a test suite in this portfolio.

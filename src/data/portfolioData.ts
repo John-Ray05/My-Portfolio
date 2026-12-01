@@ -22,7 +22,7 @@ export const portfolioData: PortfolioData = {
       text: "Open to Full-Time Remote / Hybrid",
     },
     avatarUrl: "",
-    resumeUrl: asset("/resume.pdf"),
+    resumeUrl: asset("/resume.pdf?v=6c8092dc22afd0e625387638a611a5f3e0f93fb2f49f4c59723a0c2b38430bc3"),
   },
 
   experience: {

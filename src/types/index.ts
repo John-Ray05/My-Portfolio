@@ -10,7 +10,7 @@ export interface Project {
   featured?: boolean;
   highlight?: string;
   role?: string;
-  category?: 'professional' | 'college';
+  category?: 'professional' | 'college' | 'personal';
   thumbnailUrl?: string;
   challengeSolved?: string;
   liveBrandLinks?: { name: string; url: string; code: string }[];
@@ -31,6 +31,13 @@ export interface EducationItem {
   location?: string;
   badge?: string;
   highlights?: string[];
+}
+
+export interface Certification {
+  title: string;
+  platform: string;
+  credentialUrl: string;
+  courseUrl?: string;
 }
 
 export interface OrganizationItem {
@@ -88,6 +95,7 @@ export interface PortfolioData {
     link?: string;
   };
   projects: Project[];
+  certifications: Certification[];
   education: EducationItem[];
   organizations: OrganizationItem[];
   skills: SkillCategory[];

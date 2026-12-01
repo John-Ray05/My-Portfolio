@@ -37,7 +37,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-mono font-semibold text-indigo-300">
-                {project.category === 'professional' ? 'Industry Case Study' : 'College / Capstone Study'}
+                {project.category === 'professional' ? 'Industry Case Study' : project.category === 'personal' ? 'Personal Project' : project.id === 'bims-v2' ? 'Capstone Study' : 'College Project'}
               </span>
               {project.role && (
                 <span className="text-xs font-mono text-zinc-400">
@@ -190,7 +190,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
         {/* Modal Footer Links */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
           <div className="text-xs text-zinc-500 font-mono">
-            {project.category === 'professional' ? 'Proprietary Industry Work' : 'Open Source / Academic Work'}
+            {project.category === 'professional' ? 'Proprietary Industry Work' : project.category === 'personal' ? 'Personal Project' : 'Academic Work'}
           </div>
 
           <div className="flex items-center gap-2">

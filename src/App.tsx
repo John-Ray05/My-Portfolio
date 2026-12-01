@@ -8,6 +8,7 @@ import { ResumeCard } from './components/ResumeCard';
 import { ContactCard } from './components/ContactCard';
 import { MilestoneCard } from './components/MilestoneCard';
 import { EducationSection } from './components/EducationSection';
+import { CertificationsSection } from './components/CertificationsSection';
 import { TechStackSection } from './components/TechStackSection';
 import { ContactSection } from './components/ContactSection';
 import { CommandPalette } from './components/CommandPalette';
@@ -20,7 +21,7 @@ import { Briefcase, GraduationCap, LayoutGrid } from 'lucide-react';
 export function App() {
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [selectedCaseStudy, setSelectedCaseStudy] = useState<Project | null>(null);
-  const [activeFilter, setActiveFilter] = useState<'all' | 'professional' | 'college'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | NonNullable<Project['category']>>('all');
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     try {
       return localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
@@ -129,7 +130,7 @@ export function App() {
               </div>
 
               {/* Category Filter Tabs */}
-              <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-1 text-xs font-medium">
+              <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.03] p-1 text-xs font-medium">
                 <button
                   onClick={() => setActiveFilter('all')}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${
@@ -163,6 +164,13 @@ export function App() {
                   <GraduationCap className="h-3.5 w-3.5" />
                   College ({portfolioData.projects.filter((p) => p.category === 'college').length})
                 </button>
+                <button
+                  onClick={() => setActiveFilter('personal')}
+                  aria-pressed={activeFilter === 'personal'}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 transition ${activeFilter === 'personal' ? 'bg-indigo-500/20 text-indigo-300 shadow-sm' : 'text-zinc-400 hover:text-white'}`}
+                >
+                  Personal ({portfolioData.projects.filter((p) => p.category === 'personal').length})
+                </button>
               </div>
             </div>
 
@@ -181,6 +189,7 @@ export function App() {
 
           {/* Section: Education & Student Leadership */}
           <EducationSection />
+          <CertificationsSection />
 
           {/* Section: Comprehensive Tech Stack & AI Workflows */}
           <TechStackSection />

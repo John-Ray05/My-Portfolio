@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand, theme, onToggleTh
           </button>
 
           {/* Quick Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 text-xs font-medium text-zinc-400">
+          <nav className="hidden lg:flex items-center gap-1 text-xs font-medium text-zinc-400">
             <a href="#projects" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
               Projects
             </a>
@@ -48,6 +48,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand, theme, onToggleTh
             </a>
             <a href="#stack" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
               Stack
+            </a>
+            <a href="#certifications" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
+              Certifications
             </a>
             <a href="#contact" className="rounded-lg px-2.5 py-1.5 transition hover:text-white">
               Contact

@@ -58,6 +58,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       },
     },
     {
+      id: 'certifications',
+      label: 'View Certifications',
+      icon: <GraduationCap className="h-4 w-4 text-amber-400" />,
+      perform: () => {
+        window.location.hash = '#certifications';
+        onClose();
+      },
+    },
+    {
       id: 'theme',
       label: theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode',
       icon: theme === 'dark' ? (

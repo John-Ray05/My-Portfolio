@@ -41,6 +41,15 @@ export const portfolioData: PortfolioData = {
 
   projects: [
     {
+      id: "movie-diary",
+      title: "Movie Diary",
+      tagline: "Angular movie watchlist with a local REST API",
+      description: "Track films to watch, currently watching, and watched. Search your list, add movies, explore details, and archive entries through an Angular interface backed by JSON Server.",
+      tags: ["Angular", "JSON Server", "REST API"],
+      category: "personal",
+      githubUrl: "https://github.com/John-Ray05/Movie-Diary-Full-Stack",
+    },
+    {
       id: "core-customizer",
       title: "Enterprise 2D Product Customizer",
       tagline: "Multi-tenant interactive product customizer for a major US sports equipment & apparel platform",
@@ -202,6 +211,35 @@ export const portfolioData: PortfolioData = {
         ],
         roleBreakdown: "Frontend mobile developer responsible for React Native navigation, map integration, and profile screens.",
       },
+    },
+  ],
+
+  certifications: [
+    {
+      title: "Master Full-Stack Web Development with Laravel & PHP",
+      platform: "Coursera",
+      credentialUrl: "https://coursera.org/share/f55bb3dcaf2c157592c1af0bbc0463bc",
+      courseUrl: "https://www.coursera.org/learn/laravel-framework-and-php",
+    },
+    {
+      title: "Building Web Applications with Angular",
+      platform: "Coursera",
+      credentialUrl: "https://coursera.org/share/0ce91a4a09a945f03328b446cf735a86",
+    },
+    {
+      title: "Angular State Management and Testing",
+      platform: "Coursera",
+      credentialUrl: "https://coursera.org/share/8c16fddbac5ce9e9f29bb35031544faf",
+    },
+    {
+      title: "Angular Forms and REST API Integration",
+      platform: "Coursera",
+      credentialUrl: "https://coursera.org/share/56cdebc9b9b5acbf8cd6ae37675e688b",
+    },
+    {
+      title: "Introduction to Angular",
+      platform: "Coursera",
+      credentialUrl: "https://coursera.org/share/e01eab098819ddb278e085279b6836f2",
     },
   ],
 

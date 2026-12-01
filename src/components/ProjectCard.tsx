@@ -47,7 +47,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                     : 'border border-amber-500/30 bg-amber-500/10 text-amber-300'
                 }`}
               >
-                {project.category === 'professional' ? 'Industry Work' : 'Capstone / College'}
+                {project.category === 'professional' ? 'Industry Work' : project.id === 'bims-v2' ? 'Capstone' : 'College Project'}
               </span>
             </div>
 

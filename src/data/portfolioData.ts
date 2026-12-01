@@ -6,15 +6,15 @@ const asset = (path: string) =>
 /**
  * PORTFOLIO DATA CONFIGURATION
  * ------------------------------------------------------------------
- * Centralized, typed portfolio data containing genuine production,
- * NPM package architecture, live US apparel brand links, and capstone achievements.
+ * Centralized, typed portfolio data containing production engineering
+ * experience, component library architecture, and capstone achievements.
  */
 export const portfolioData: PortfolioData = {
   personal: {
     name: "John Ray Siglos",
-    title: "Full-Stack Web Developer & Frontend Specialist",
-    headline: "Building enterprise product customizers, component libraries, and scalable full-stack web applications.",
-    shortBio: "Full-Stack Web Developer with proven industry experience delivering 2D/3D customizers for 9 US sports apparel brands. Absorbed from intern to full-time engineer before college graduation, bringing a rare hybrid of technical engineering velocity, student leadership, and creative design direction.",
+    title: "Full-Stack Engineer",
+    headline: "2.5 years building production Vue/TypeScript + Laravel apps for US clients.",
+    shortBio: "I build interactive product customizers, reusable component libraries, and Laravel APIs for a US sports equipment and apparel platform. My work spans rendering performance, multi-tenant access, and production PDF exports.",
     location: "Manila, Philippines",
     timezone: "Asia/Manila",
     status: {
@@ -25,85 +25,70 @@ export const portfolioData: PortfolioData = {
     resumeUrl: asset("/resume.pdf"),
   },
 
-  milestone: {
-    badge: "Career Fast-Track",
-    headline: "Absorbed as Full-Time Software Developer Prior to College Graduation",
-    hiredDate: "July 1, 2024",
-    graduationDate: "July 20, 2024 (BSIS)",
-    orgRole: "AIM (Association of ICT Majors)",
-    capstoneRole: "Capstone Leader & Lead Developer (BIMS-V2)",
-    takeaway: "Demonstrated early technical velocity by earning full-time absorption from an internship nearly a month before graduation while serving as Department Head of Creatives.",
+  experience: {
+    title: "Software Developer",
+    period: "July 2024 - Present",
+    summary: "Production Vue, TypeScript, and Laravel applications for a US sports equipment and apparel platform.",
+    note: "Converted from intern to full-time developer before graduation in July 2024.",
   },
 
   nowPlayingOrDoing: {
     type: "coding",
-    title: "Currently Engineering",
-    subtitle: "Sports Uniform Customizer & Monorepo",
-    details: "Maintaining @qstrike packages & Vue 3 / Inertia frontends",
+    title: "Current Focus",
+    subtitle: "Full-Stack Architecture & AI Tooling",
+    details: "Exploring Vue 3, TypeScript, Laravel APIs & local LLM workflows",
   },
 
   projects: [
     {
       id: "core-customizer",
-      title: "Sports Uniform Core Customizer",
-      tagline: "Enterprise interactive product customizer powering 9 US sports uniform brands",
-      description: "Interactive 2D/3D uniform customizer with real-time roster configuration, brand-manager impersonation, co-browsing, and legacy order data migration.",
-      metrics: "100K+ Designs Quarterly • 9 US Apparel Brands",
-      tags: ["Vue 3", "Inertia.js", "Laravel", "TypeScript", "PixiJS", "HTML5 Canvas", "AWS S3", "AWS DMS"],
+      title: "Enterprise 2D Product Customizer",
+      tagline: "Multi-tenant interactive product customizer for a major US sports equipment & apparel platform",
+      description: "Interactive 2D uniform customizer with real-time roster configuration, role-based portal access, co-browsing, and high-throughput SQL search.",
+      metrics: "Platform handling 100K+ designs/quarter • Multi-Tenant SaaS",
+      tags: ["Vue 3", "Inertia.js", "Laravel", "TypeScript", "PixiJS", "HTML5 Canvas", "AWS S3"],
       featured: true,
-      role: "Frontend Developer & Frontend API (Backend)",
+      role: "Frontend + Laravel API",
       category: "professional",
-      liveUrl: "https://customizer.riddell.com/",
-      thumbnailUrl: asset("/projects/customizer-core.jpg"),
-      challengeSolved: "Migrated 100K+ legacy orders via AWS DMS with indexed search for instant US reordering; resolved high-DPI canvas memory spikes.",
-      liveBrandLinks: [
-        { name: "Riddell", url: "https://customizer.riddell.com/", code: "RDL" },
-        { name: "Perfect Game", url: "https://www.pguniforms.com/", code: "PFG" },
-        { name: "Legends Team", url: "https://custom.legendsteam.com/", code: "LEG" },
-        { name: "Game One", url: "https://gameoneuniformdesigner.com/", code: "GM1" },
-        { name: "Prolook Sports", url: "https://customizer.prolook.com/", code: "PLS" },
-        { name: "Baden Sports", url: "https://badenuniforms.com/", code: "BDN" },
-        { name: "Axe Uniforms", url: "https://axeuniforms.com/", code: "AXE" },
-        { name: "Alli Team", url: "https://alliteamuniforms.com/", code: "ALLI" },
-        { name: "PL Quickturn Promo", url: "https://qtp.prolook.com/", code: "QTP" },
-      ],
+      thumbnailUrl: asset("/projects/customizer-wireframe.svg"),
+      challengeSolved: "Reduced peak canvas memory usage by 55% and PDF generation time by 40% through buffer reuse and sequential batch rendering.",
       caseStudy: {
-        summary: "The Core Customizer is the central multi-tenant engine powering 9 major US sports apparel brands (including Riddell and Perfect Game). It processes hundreds of thousands of custom team uniform designs every quarter with dynamic 2D/3D canvas rendering, team roster management, and production-ready PDF tech pack exports.",
+        summary: "The Core Customizer is a multi-tenant web application powering interactive 2D product customization for a major US sports equipment and apparel platform. It handles high-volume custom team uniform designs every quarter with dynamic canvas rendering, team roster management, and production-ready PDF tech pack exports.",
         keyAchievements: [
-          "Handles 100,000+ custom designs quarterly across 9 active US sports apparel brands.",
-          "Migrated hundreds of thousands of legacy order records into the new system via AWS/Azure DMS with custom database indexing, allowing US sales teams to seamlessly reorder legacy uniforms.",
-          "Implemented granular Managerial Access using Laravel Impersonation, enabling individual Brand Managers to oversee all team accounts within their brand without credential sharing.",
-          "Integrated real-time Co-browse sessions and Google Analytics tracking for monitoring website traffic, conversions, and customer drop-off points.",
+          "Contributed to a platform handling 100K+ designs/quarter across multiple white-labeled storefront portals.",
+          "Implemented granular role-based access control (RBAC) for multi-tenant managers to oversee team accounts securely.",
+          "Engineered indexed SQL queries and cloud storage pipelines (AWS S3) to keep high-volume order lookups fast and reliable.",
+          "Integrated real-time co-browse support sessions and analytics tracking for monitoring conversions and customer drop-off points.",
         ],
         technicalHighlights: [
           "Integrated Inertia.js with Vue 3 to combine SPA responsiveness with server-driven routing and state.",
-          "Optimized heavy vector text, fabric patterns, and canvas layers using offscreen buffers to prevent browser memory leaks.",
-          "Engineered complex SQL indexing queries that slashed legacy order lookup times for high-volume accounts.",
+          "Optimized heavy vector text, fabric patterns, and PixiJS/Canvas layers using recycled offscreen buffers to prevent browser memory leaks.",
+          "Built Laravel REST API endpoints for authentication, tenant permissions, and order persistence.",
         ],
-        roleBreakdown: "Frontend Developer responsible for customizer interface modules and Laravel REST API backend endpoints for authentication, impersonation, and order persistence.",
+        roleBreakdown: "Frontend Developer responsible for customizer interface modules and Laravel REST API backend endpoints for authentication, tenant access control, and order persistence.",
       },
     },
     {
-      id: "qstrike-builder",
-      title: "Qstrike Builder Engine & Monorepo",
-      tagline: "Core uniform rendering engine installed across all customizer frontends, backends, and picker modules",
-      description: "Monorepo rendering engine responsible for uniform layer composition, vector artwork placement, fabric textures, and dynamic typography across all 9 brands.",
-      metrics: "Core Engine for 9 Brands • 100% of Uniform Builds",
-      tags: ["TypeScript", "PixiJS", "Lerna Monorepo", "NPM Registry", "Webpack/Vite", "Canvas", "SRE"],
+      id: "builder-monorepo",
+      title: "Modular 2D Rendering Engine & Monorepo",
+      tagline: "Core rendering engine shared across customizer frontends, backend services, and picker modules",
+      description: "Monorepo rendering engine responsible for layer composition, vector artwork placement, fabric textures, and dynamic typography.",
+      metrics: "Shared Core Engine • 100% of Customizer Builds",
+      tags: ["TypeScript", "PixiJS", "Lerna Monorepo", "NPM Registry", "Webpack/Vite", "Canvas"],
       featured: false,
-      role: "Frontend Developer & SRE Resolver",
+      role: "Frontend Developer & Rendering Engine Maintainer",
       category: "professional",
       thumbnailUrl: asset("/projects/qstrike-builder.png"),
-      challengeSolved: "Resolved numerous critical SRE rendering incidents affecting font stroke geometry, curved text warping, and dynamic typography behaviors on sport fabric layers.",
+      challengeSolved: "Resolved production rendering bugs affecting font stroke geometry, curved text warping, and dynamic typography behaviors on fabric layers.",
       caseStudy: {
-        summary: "Qstrike Builder is the fundamental rendering engine installed across all brand customizers, backend services, and picker tools. Every single uniform design created across the 9 apparel brands flows directly through this engine to compute layers, color patterns, trims, and text placements.",
+        summary: "A modular rendering engine shared across customizer frontends, backend services, and embeddable picker tools. Every custom design flows through this engine to compute layers, color patterns, trims, and vector text placements.",
         keyAchievements: [
-          "Single source of truth powering 100% of uniform rendering logic across 9 US brand portals.",
-          "Resolved numerous high-priority Site Reliability Engineering (SRE) incidents involving complex font stroke mathematics and vector text distortion.",
-          "Published and version-controlled as internal packages via GitHub Packages registry across development, staging, and production.",
+          "Single source of truth powering 100% of 2D rendering logic across multi-tenant customizer portals.",
+          "Resolved production rendering bugs involving complex font stroke mathematics and vector text distortion.",
+          "Published and version-controlled as internal scoped packages via private registry pipelines across development, staging, and production.",
         ],
         technicalHighlights: [
-          "Lerna monorepo organizing modular packages: @qstrike/builder, @qstrike/uniform, @qstrike/sport, and @qstrike/material.",
+          "Lerna monorepo organizing modular internal packages for rendering, uniform templates, sport rules, and materials.",
           "Custom WebFontLoader and vector font stroke algorithms ensuring crisp typography rendering at high zoom levels.",
           "Cross-environment build pipelines maintaining deterministic package versions across multiple consuming apps.",
         ],
@@ -120,7 +105,6 @@ export const portfolioData: PortfolioData = {
       featured: false,
       role: "Capstone Leader & Full-Stack Lead Developer",
       category: "college",
-      githubUrl: "https://gitlab.com/brgyis/abram",
       thumbnailUrl: asset("/projects/bims-v2.png"),
       challengeSolved: "Digitized manual barangay workflows into automated, ready-to-print official certificates with QR code verification, eliminating days of administrative wait times.",
       caseStudy: {
@@ -140,21 +124,21 @@ export const portfolioData: PortfolioData = {
     },
     {
       id: "uniform-picker",
-      title: "Uniform Style & Cut Picker (@qstrike/picker)",
-      tagline: "Micro-frontend component library with dual ESM/UMD exports",
+      title: "Uniform Style & Cut Picker (Micro-Frontend Library)",
+      tagline: "Embeddable component library with dual ESM/UMD exports",
       description: "Standalone Vue 3 and Pinia component library for sport style discovery, bundled via Vite library mode with automated TypeScript declarations.",
-      metrics: "Dual ESM/UMD Module • Zero Brand Coupling",
+      metrics: "Dual ESM/UMD Module • Zero Host Coupling",
       tags: ["Vue 3", "Pinia", "Vite Library Mode", "Preline UI", "TypeScript"],
       featured: false,
       role: "Frontend Developer",
       category: "professional",
       thumbnailUrl: asset("/projects/uniform-picker.png"),
-      challengeSolved: "Decoupled category discovery and uniform style filtering from the heavy 3D customizer into an independent, reusable micro-frontend.",
+      challengeSolved: "Decoupled category discovery and style filtering from the 2D customizer into an independent, reusable micro-frontend.",
       caseStudy: {
-        summary: "The Uniform Picker is an embeddable component module created to streamline uniform browsing before entering the customizer. It allows users to filter by sport, gender, cut, and sleeve style, seamlessly passing selections into the 3D builder.",
+        summary: "An embeddable component module created to streamline product browsing before entering the customizer. It allows users to filter by sport, gender, cut, and sleeve style, seamlessly passing selections into the 2D builder.",
         keyAchievements: [
           "Engineered as a lightweight, framework-agnostic npm package with dual ESM and UMD outputs.",
-          "Integrated directly into Core Customizer storefronts for 9 US apparel brands.",
+          "Integrated cleanly across multiple white-labeled storefront portals.",
           "Maintained complete TypeScript type definitions (.d.ts) for safe parent-app consumption.",
         ],
         technicalHighlights: [
@@ -170,7 +154,7 @@ export const portfolioData: PortfolioData = {
       title: "Deskko: Hotdesking Booking System",
       tagline: "Collaborative workstation reservation web application",
       description: "Interactive desk booking interface with calendar date picking, office floorplan seat selection, and client-side form validation.",
-      metrics: "Interactive Seat Booking • 0 Booking Conflicts",
+      metrics: "Interactive Seat Booking",
       tags: ["React 18", "Material UI (MUI v5)", "Vite", "Formik", "Yup", "Axios"],
       featured: false,
       role: "Frontend Developer",
@@ -232,7 +216,6 @@ export const portfolioData: PortfolioData = {
       badge: "College • BSIS (2024)",
       highlights: [
         "Capstone Team Leader & Solo/Lead Full-Stack Developer for BIMS-V2 (E-Governance Portal)",
-        "Absorbed as Full-Time Software Developer (July 1, 2024) prior to college graduation (July 20, 2024)",
         "Focused on enterprise information systems, web architectures, and database engineering",
       ],
     },
@@ -253,7 +236,7 @@ export const portfolioData: PortfolioData = {
 
   organizations: [
     {
-      name: "Association of Computer Majors (AIM)",
+      name: "Association of ICT Majors (AIM)",
       role: "Department Head of Creatives",
       period: "College Leadership Term",
       logo: asset("/education/aim.jpg"),
@@ -277,7 +260,7 @@ export const portfolioData: PortfolioData = {
         { name: "Inertia.js", level: "Advanced", detail: "Server-driven monolithic SPAs" },
         { name: "Tailwind CSS", level: "Expert", detail: "Utility-first design & custom animations" },
         { name: "PixiJS", detail: "WebGL 2D rendering engine powering builder monorepo & customizers" },
-        { name: "HTML5 Canvas", level: "Advanced", detail: "2D/3D customizer composite rendering" },
+        { name: "HTML5 Canvas", level: "Advanced", detail: "2D customizer composite rendering" },
         { name: "SASS / SCSS", level: "Advanced", detail: "Modular stylesheets & mixins" },
       ],
     },
@@ -285,10 +268,10 @@ export const portfolioData: PortfolioData = {
       category: "Backend & DB",
       description: "High-throughput APIs, authentication, and relational data architecture",
       skills: [
-        { name: "Laravel (9/10)", level: "Advanced", detail: "REST APIs, Service Architecture & Impersonation" },
+        { name: "Laravel (9/10)", level: "Advanced", detail: "REST APIs, Service Architecture & RBAC" },
         { name: "PHP 8", level: "Advanced", detail: "Object-oriented design & strict typing" },
         { name: "MySQL", level: "Advanced", detail: "Schema design & complex index query optimization" },
-        { name: "AWS S3 & DMS", level: "Intermediate", detail: "Cloud storage & Database Migration Service" },
+        { name: "AWS S3", level: "Intermediate", detail: "Cloud asset storage & media delivery" },
         { name: "Passport & Sanctum", level: "Advanced", detail: "OAuth2 authentication & token security" },
       ],
     },
@@ -305,47 +288,10 @@ export const portfolioData: PortfolioData = {
     },
     {
       category: "Testing & DevOps Tools",
-      description: "Local containerization, API verification, database query inspection & email delivery testing",
+      description: "Containerized development environments and API verification",
       skills: [
         { name: "Docker Desktop", detail: "Containerized local environments & multi-service stack orchestration" },
         { name: "Postman", detail: "REST API contract testing, endpoint verification & collection mocking" },
-        { name: "phpMyAdmin", detail: "Visual SQL query analysis, index tuning & database administration" },
-        { name: "Mailtrap", detail: "Transactional single-sent email sandboxing & template verification" },
-        { name: "Gmail Integration", detail: "Automated bulk email delivery pipelines & SMTP event triggers" },
-      ],
-    },
-    {
-      category: "Agile & Project Management",
-      description: "Agile sprints, issue lifecycle management, backlog grooming & team collaboration",
-      skills: [
-        { name: "Jira", detail: "Agile sprint management, bug ticket tracking & cross-functional workflows" },
-        { name: "Trello", detail: "Kanban board task pipelines & visual backlog prioritization" },
-      ],
-    },
-    {
-      category: "AI Assisted Dev",
-      description: "Agentic coding and generative AI tools that multiply developer velocity",
-      skills: [
-        { name: "Claude Code", level: "Advanced", detail: "Terminal-based agentic workflows & deep codebase refactoring" },
-        { name: "OpenAI Codex", level: "Advanced", detail: "Automated synthesis, scaffolding & algorithmic generation" },
-        { name: "Google Gemini", level: "Advanced", detail: "Multimodal reasoning & large-context architecture planning" },
-      ],
-    },
-    {
-      category: "Local AI & Models",
-      description: "Offline, private, low-latency LLM orchestration and code intelligence",
-      skills: [
-        { name: "Ollama", level: "Advanced", detail: "Local LLM orchestration, model management & API endpoints" },
-        { name: "Qwen Code", level: "Advanced", detail: "High-performance offline code generation & technical reasoning" },
-      ],
-    },
-    {
-      category: "IDEs & Environments",
-      description: "Next-generation developer environments and AI-native coding setups",
-      skills: [
-        { name: "Cursor", level: "Expert", detail: "AI-native editing, codebase indexing & composer agent" },
-        { name: "Google Antigravity", level: "Advanced", detail: "Multi-agent autonomous workspace & skill workflows" },
-        { name: "VS Code", level: "Expert", detail: "Custom extensions, remote SSH, full-stack debugging" },
       ],
     },
   ],
@@ -379,7 +325,7 @@ export const portfolioData: PortfolioData = {
 
   hardestBug: {
     title: "Resolving High-DPI Canvas Memory Leaks During Multi-Jersey Batch PDF Generation",
-    problem: "When rendering high-resolution uniform composites and roster spec sheets for 9 US apparel brands, export jobs caused tab crashes and memory spikes above 1.5GB on client devices.",
+    problem: "When rendering high-resolution uniform composites and roster spec sheets for a multi-brand US sports apparel platform, export jobs caused tab crashes and memory spikes above 1.5GB on client devices.",
     solution: "Profiled memory allocations in Chrome DevTools to trace uncollected canvas buffers. Refactored the renderer to cycle through a single recycled off-screen canvas context, added client-side image compression, and batched vector layer rendering sequentially.",
     impact: "Reduced peak memory usage by over 55%, eliminated browser out-of-memory crashes, and reduced PDF generation time by 40%.",
   },

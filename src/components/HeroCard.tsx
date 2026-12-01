@@ -1,57 +1,27 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { BentoCard } from './BentoCard';
 import { portfolioData } from '../data/portfolioData';
-import { MapPin, Clock, Sparkles, ArrowUpRight } from 'lucide-react';
+import { MapPin, Sparkles, ArrowUpRight } from 'lucide-react';
 
 export const HeroCard: React.FC = () => {
   const { personal } = portfolioData;
-  const [time, setTime] = useState<string>('');
-
-  useEffect(() => {
-    const updateTime = () => {
-      try {
-        const now = new Date();
-        const formatter = new Intl.DateTimeFormat('en-US', {
-          timeZone: personal.timezone,
-          hour: 'numeric',
-          minute: 'numeric',
-          second: 'numeric',
-          hour12: true,
-        });
-        setTime(formatter.format(now));
-      } catch {
-        setTime(new Date().toLocaleTimeString());
-      }
-    };
-
-    updateTime();
-    const interval = setInterval(updateTime, 1000);
-    return () => clearInterval(interval);
-  }, [personal.timezone]);
-
   return (
     <BentoCard className="md:col-span-2 md:row-span-2 justify-between">
-      {/* Top Header: Availability & Location/Time */}
+      {/* Top Header: Availability & Location */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         {/* Availability Badge */}
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400">
           <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
           </span>
           {personal.status.text}
         </div>
 
-        {/* Live Location & Clock */}
+        {/* Location */}
         <div className="flex items-center gap-3 text-xs text-zinc-400">
           <span className="inline-flex items-center gap-1">
             <MapPin className="h-3.5 w-3.5 text-zinc-500" />
             {personal.location}
-          </span>
-          <span className="text-zinc-600">•</span>
-          <span className="inline-flex items-center gap-1 font-mono text-zinc-300">
-            <Clock className="h-3.5 w-3.5 text-zinc-500" />
-            {time || '--:--:--'}
           </span>
         </div>
       </div>
@@ -80,10 +50,6 @@ export const HeroCard: React.FC = () => {
             <p className="text-sm font-medium text-indigo-400">
               {personal.title}
             </p>
-            <div className="mt-1 flex items-center gap-1.5 text-[11px] font-mono text-amber-300/90">
-              <Sparkles className="h-3 w-3 text-amber-400 shrink-0" />
-              <span>Hired full-time pre-graduation (July 2024)</span>
-            </div>
           </div>
         </div>
 

@@ -32,7 +32,6 @@ export const ContactCard: React.FC = () => {
           <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-sky-500/20 bg-sky-500/10 text-sky-400">
             <Mail className="h-3.5 w-3.5" />
           </span>
-          <span className="text-[11px] font-mono text-zinc-500">Fast Response</span>
         </div>
 
         <div className="mt-4">

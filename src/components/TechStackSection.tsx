@@ -6,7 +6,7 @@ import { Sparkles, Terminal, Bot, Layers, Database, Code2, Wrench, Kanban } from
 
 export const TechStackSection: React.FC = () => {
   const { skills } = portfolioData;
-  const [activeTab, setActiveTab] = useState<'all' | 'engineering' | 'testing' | 'ai'>('all');
+  const [activeTab, setActiveTab] = useState<'all' | 'engineering' | 'testing'>('all');
 
   const getCategoryIcon = (category: string) => {
     const lower = category.toLowerCase();
@@ -51,9 +51,6 @@ export const TechStackSection: React.FC = () => {
     if (activeTab === 'testing') {
       return lower.includes('testing') || lower.includes('agile') || lower.includes('project');
     }
-    if (activeTab === 'ai') {
-      return lower.includes('ai') || lower.includes('ide') || lower.includes('model');
-    }
     return true;
   });
 
@@ -64,13 +61,13 @@ export const TechStackSection: React.FC = () => {
         <div>
           <div className="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-cyan-400">
             <Sparkles className="h-4 w-4" />
-            Full-Stack, Testing & AI Ecosystem
+            Engineering Toolkit
           </div>
           <h2 className="mt-1 text-xl font-extrabold text-white sm:text-2xl">
             Technical Stack, Testing & Tooling
           </h2>
           <p className="mt-1 text-xs text-zinc-400 max-w-2xl">
-            From production web frameworks and database query tuning to Docker containerization, API testing, email sandboxing, and agentic AI.
+            Production web frameworks, rendering, database query tuning, and API testing.
           </p>
         </div>
 
@@ -104,20 +101,12 @@ export const TechStackSection: React.FC = () => {
                 : 'text-zinc-400 hover:text-white'
             }`}
           >
-            Testing, SQL & Agile (2)
-          </button>
-          <button
-            onClick={() => setActiveTab('ai')}
-            className={`rounded-lg px-3 py-1.5 transition ${
-              activeTab === 'ai'
-                ? 'bg-violet-500/20 text-violet-300 shadow-sm'
-                : 'text-zinc-400 hover:text-white'
-            }`}
-          >
-            AI, LLMs & IDEs (3)
+            Testing (1)
           </button>
         </div>
       </div>
+
+      <p className="text-sm text-zinc-400">I use Claude Code and Cursor daily for refactoring and test scaffolding.</p>
 
       {/* Grid of Categorized Bento Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">

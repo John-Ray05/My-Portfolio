@@ -1,7 +1,7 @@
 import React from 'react';
 import { BentoCard } from './BentoCard';
 import { portfolioData } from '../data/portfolioData';
-import { FileText, Download, CheckCircle2 } from 'lucide-react';
+import { FileText, Download } from 'lucide-react';
 
 export const ResumeCard: React.FC = () => {
   const { personal } = portfolioData;
@@ -12,10 +12,6 @@ export const ResumeCard: React.FC = () => {
         <div className="flex items-center justify-between">
           <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-pink-500/20 bg-pink-500/10 text-pink-400">
             <FileText className="h-3.5 w-3.5" />
-          </span>
-          <span className="inline-flex items-center gap-1 text-[11px] font-mono text-emerald-400">
-            <CheckCircle2 className="h-3 w-3" />
-            ATS-Optimized
           </span>
         </div>
 

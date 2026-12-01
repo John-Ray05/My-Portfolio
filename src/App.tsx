@@ -8,7 +8,6 @@ import { ResumeCard } from './components/ResumeCard';
 import { ContactCard } from './components/ContactCard';
 import { MilestoneCard } from './components/MilestoneCard';
 import { EducationSection } from './components/EducationSection';
-import { CertificationsSection } from './components/CertificationsSection';
 import { TechStackSection } from './components/TechStackSection';
 import { ContactSection } from './components/ContactSection';
 import { CommandPalette } from './components/CommandPalette';
@@ -101,13 +100,13 @@ export function App() {
               />
             )}
 
-            {/* 3. Milestone & Career Acceleration Card (2x1) */}
+            {/* 3. Work Experience Card (2x1) */}
             <MilestoneCard />
 
             {/* 4. Tech Stack Card (1x1) */}
             <TechStackCard />
 
-            {/* 5. Live Focus / Activity Card (1x1) */}
+            {/* 5. Current Focus Card (1x1) */}
             <StatusCard />
 
             {/* 6. Resume & CV Card (1x1) */}
@@ -182,9 +181,6 @@ export function App() {
 
           {/* Section: Education & Student Leadership */}
           <EducationSection />
-
-          {/* Section: Certifications & Achievements (Teaser) */}
-          <CertificationsSection />
 
           {/* Section: Comprehensive Tech Stack & AI Workflows */}
           <TechStackSection />
